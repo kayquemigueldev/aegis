@@ -10,7 +10,6 @@ import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,20 +29,17 @@ public class AdminUserService {
                     "[A-Za-z0-9][A-Za-z0-9._-]{0,63}"
             );
 
-    private final JdbcTemplate jdbc;
     private final AdminUserReadPort readPort;
     private final AdminUserWritePort writePort;
     private final PasswordEncoder encoder;
     private final SecurityAuditService audit;
 
     public AdminUserService(
-            JdbcTemplate jdbc,
             PasswordEncoder encoder,
             SecurityAuditService audit,
             AdminUserReadPort readPort,
             AdminUserWritePort writePort
     ) {
-        this.jdbc = jdbc;
         this.encoder = encoder;
         this.audit = audit;
         this.readPort = readPort;
