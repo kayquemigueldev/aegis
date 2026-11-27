@@ -128,8 +128,8 @@ public class AdminUserService {
         int updated = writePort.setAnalystEnabled(userId, enabled);
 
         if (updated == 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
+            throw new AdminUserException(
+                    AdminUserException.Reason.NOT_FOUND,
                     "Analyst not found"
             );
         }
@@ -209,8 +209,8 @@ public class AdminUserService {
         try {
             return readPort.findUser(userId);
         } catch (EmptyResultDataAccessException ex) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
+            throw new AdminUserException(
+                    AdminUserException.Reason.NOT_FOUND,
                     "User not found"
             );
         }
