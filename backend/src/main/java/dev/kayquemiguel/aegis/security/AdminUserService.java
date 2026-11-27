@@ -183,17 +183,7 @@ public class AdminUserService {
         String existingHash;
 
         try {
-            existingHash = jdbc.queryForObject(
-                    """
-                    SELECT password_hash
-                    FROM aegis_users
-                    WHERE username = ?
-                      AND enabled = TRUE
-                      AND role = 'ADMIN'
-                    """,
-                    String.class,
-                    username
-            );
+            existingHash = readPort.activeAdminPasswordHash(username);
         } catch (EmptyResultDataAccessException ex) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,

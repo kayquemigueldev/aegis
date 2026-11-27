@@ -77,4 +77,19 @@ public class JdbcAdminUserReadAdapter
                     userId
             );
     }
+
+    @Override
+    public String activeAdminPasswordHash(String username) {
+        return jdbc.queryForObject(
+                    """
+                    SELECT password_hash
+                    FROM aegis_users
+                    WHERE username = ?
+                      AND enabled = TRUE
+                      AND role = 'ADMIN'
+                    """,
+                    String.class,
+                    username
+            );
+    }
 }
