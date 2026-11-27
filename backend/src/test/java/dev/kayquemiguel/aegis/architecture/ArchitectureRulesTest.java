@@ -131,4 +131,20 @@ class ArchitectureRulesTest {
                 .check(classes);
     }
 
+
+    @Test
+    void securityApplicationMustNotDependOnHttpOrApi() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.http..",
+                        "org.springframework.web..",
+                        "..security.api.."
+                )
+                .check(classes);
+    }
+
 }
