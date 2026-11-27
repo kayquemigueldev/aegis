@@ -2,6 +2,9 @@
 package dev.kayquemiguel.aegis.security.api;
 
 import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
+import dev.kayquemiguel.aegis.security.application.SecurityAuditService.InvalidAuditQueryException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,11 +30,19 @@ public class SecurityAuditController {
             @RequestParam(required = false) String actor,
             @RequestParam(required = false) String action
     ) {
-        return service.findEvents(
-                page,
-                size,
-                actor,
-                action
-        );
+        try {
+            return service.findEvents(
+                    page,
+                    size,
+                    actor,
+                    action
+            );
+        } catch (InvalidAuditQueryException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    exception.getMessage(),
+                    exception
+            );
+        }
     }
 }

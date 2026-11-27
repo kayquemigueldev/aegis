@@ -1,14 +1,12 @@
 
 package dev.kayquemiguel.aegis.security.application;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -18,6 +16,14 @@ import java.util.UUID;
 
 @Service
 public class SecurityAuditService {
+
+    public static final class InvalidAuditQueryException
+            extends RuntimeException {
+
+        public InvalidAuditQueryException(String message) {
+            super(message);
+        }
+    }
 
     private static final Set<String> ACTIONS = Set.of(
             "USER_CREATED",
@@ -115,8 +121,7 @@ public class SecurityAuditService {
     ) {
         if (page < 0 || page > 10000
                 || size < 1 || size > 100) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new InvalidAuditQueryException(
                     "Invalid pagination parameters"
             );
         }
@@ -127,15 +132,13 @@ public class SecurityAuditService {
                 || !actor.matches(
                 "[A-Za-z0-9][A-Za-z0-9._-]*"
         ))) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new InvalidAuditQueryException(
                     "Invalid actor filter"
             );
         }
 
         if (action != null && !ACTIONS.contains(action)) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new InvalidAuditQueryException(
                     "Invalid audit action"
             );
         }

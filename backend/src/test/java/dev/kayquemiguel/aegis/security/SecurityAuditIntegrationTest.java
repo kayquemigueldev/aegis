@@ -327,4 +327,23 @@ class SecurityAuditIntegrationTest {
         );
     }
 
+
+    @Test
+    void shouldRejectInvalidAuditActorAndPage()
+            throws Exception {
+
+        String admin = account("ADMIN");
+
+        mvc.perform(
+                get("/api/v1/admin/audit")
+                        .with(httpBasic(admin, PASSWORD))
+                        .param("page", "-1")
+        ).andExpect(status().isBadRequest());
+
+        mvc.perform(
+                get("/api/v1/admin/audit")
+                        .with(httpBasic(admin, PASSWORD))
+                        .param("actor", "invalid actor")
+        ).andExpect(status().isBadRequest());
+    }
 }
