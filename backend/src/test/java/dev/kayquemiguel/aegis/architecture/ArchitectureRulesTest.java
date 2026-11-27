@@ -186,4 +186,14 @@ class ArchitectureRulesTest {
                 .check(classes);
     }
 
+    @Test
+    void adminUserServiceMustRemainInApplicationLayer() {
+        com.tngtech.archunit.lang.syntax.ArchRuleDefinition
+                .classes()
+                .that()
+                .haveSimpleName("AdminUserService")
+                .should()
+                .resideInAPackage("..security.application..")
+                .check(classes);
+    }
 }
