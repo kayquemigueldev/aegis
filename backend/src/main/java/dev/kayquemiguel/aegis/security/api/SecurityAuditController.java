@@ -1,5 +1,7 @@
 
-package dev.kayquemiguel.aegis.security;
+package dev.kayquemiguel.aegis.security.api;
+
+import dev.kayquemiguel.aegis.security.SecurityAuditService;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
