@@ -1,6 +1,8 @@
 
 package dev.kayquemiguel.aegis.security;
 
+import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
+
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;

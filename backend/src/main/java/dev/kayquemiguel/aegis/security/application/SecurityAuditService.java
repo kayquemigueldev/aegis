@@ -1,5 +1,5 @@
 
-package dev.kayquemiguel.aegis.security;
+package dev.kayquemiguel.aegis.security.application;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
