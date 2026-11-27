@@ -1,5 +1,7 @@
 
-package dev.kayquemiguel.aegis.security;
+package dev.kayquemiguel.aegis.security.api;
+
+import dev.kayquemiguel.aegis.security.AdminUserService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
