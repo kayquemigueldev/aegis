@@ -105,13 +105,7 @@ public class AdminUserService {
 
         requireAnalyst(userId);
 
-        jdbc.update(
-                """
-                DELETE FROM aegis_user_sensors
-                WHERE user_id = ?
-                """,
-                userId
-        );
+        writePort.deleteSensors(userId);
 
         writePort.insertSensors(userId, sensors);
 

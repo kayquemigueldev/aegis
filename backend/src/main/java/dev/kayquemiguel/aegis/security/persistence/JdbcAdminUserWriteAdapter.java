@@ -54,4 +54,15 @@ public class JdbcAdminUserWriteAdapter implements AdminUserWritePort {
             );
         }
     }
+
+    @Override
+    public void deleteSensors(UUID userId) {
+        jdbc.update(
+                """
+                DELETE FROM aegis_user_sensors
+                WHERE user_id = ?
+                """,
+                userId
+        );
+    }
 }

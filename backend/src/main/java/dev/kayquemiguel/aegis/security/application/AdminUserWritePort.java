@@ -12,4 +12,6 @@ public interface AdminUserWritePort {
     );
 
     void insertSensors(UUID userId, Set<String> sensors);
+
+    void deleteSensors(UUID userId);
 }
