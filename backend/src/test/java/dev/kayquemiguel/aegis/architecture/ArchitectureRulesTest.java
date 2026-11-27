@@ -147,4 +147,27 @@ class ArchitectureRulesTest {
                 .check(classes);
     }
 
+
+    @Test
+    void securityApplicationMustNotDependOnPersistence() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..security.persistence..")
+                .check(classes);
+    }
+
+    @Test
+    void securityApiMustNotDependOnPersistence() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.api..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..security.persistence..")
+                .check(classes);
+    }
+
 }
