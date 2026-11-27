@@ -2,6 +2,7 @@
 package dev.kayquemiguel.aegis.security;
 
 import dev.kayquemiguel.aegis.security.application.AdminUserReadPort;
+import dev.kayquemiguel.aegis.security.application.AdminUserWritePort;
 import dev.kayquemiguel.aegis.security.application.AdminUserView;
 
 import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
@@ -31,6 +32,7 @@ public class AdminUserService {
 
     private final JdbcTemplate jdbc;
     private final AdminUserReadPort readPort;
+    private final AdminUserWritePort writePort;
     private final PasswordEncoder encoder;
     private final SecurityAuditService audit;
 
@@ -38,12 +40,14 @@ public class AdminUserService {
             JdbcTemplate jdbc,
             PasswordEncoder encoder,
             SecurityAuditService audit,
-            AdminUserReadPort readPort
+            AdminUserReadPort readPort,
+            AdminUserWritePort writePort
     ) {
         this.jdbc = jdbc;
         this.encoder = encoder;
         this.audit = audit;
         this.readPort = readPort;
+        this.writePort = writePort;
     }
 
     @Transactional(readOnly = true)
@@ -64,18 +68,7 @@ public class AdminUserService {
         UUID id = UUID.randomUUID();
 
         try {
-            jdbc.update(
-                    """
-                    INSERT INTO aegis_users (
-                        id, username, password_hash,
-                        role, enabled
-                    )
-                    VALUES (?, ?, ?, 'ANALYST', TRUE)
-                    """,
-                    id,
-                    username,
-                    encoder.encode(password)
-            );
+            writePort.insertAnalyst(id, username, encoder.encode(password));
         } catch (DuplicateKeyException ex) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
