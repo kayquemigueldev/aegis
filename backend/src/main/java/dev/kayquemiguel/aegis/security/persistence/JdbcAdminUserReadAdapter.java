@@ -92,4 +92,18 @@ public class JdbcAdminUserReadAdapter
                     username
             );
     }
+
+    @Override
+    public UUID findAdminIdByUsername(String username) {
+        return jdbc.queryForObject(
+                """
+                SELECT id
+                FROM aegis_users
+                WHERE username = ?
+                  AND role = 'ADMIN'
+                """,
+                UUID.class,
+                username
+        );
+    }
 }

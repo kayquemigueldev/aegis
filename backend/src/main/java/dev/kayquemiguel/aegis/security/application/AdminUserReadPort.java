@@ -11,4 +11,6 @@ public interface AdminUserReadPort {
     AdminUserView findUser(UUID userId);
 
     String activeAdminPasswordHash(String username);
+
+    UUID findAdminIdByUsername(String username);
 }

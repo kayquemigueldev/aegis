@@ -191,16 +191,7 @@ public class AdminUserService {
             );
         }
 
-        UUID adminId = jdbc.queryForObject(
-                """
-                SELECT id
-                FROM aegis_users
-                WHERE username = ?
-                  AND role = 'ADMIN'
-                """,
-                UUID.class,
-                username
-        );
+        UUID adminId = readPort.findAdminIdByUsername(username);
 
         audit.record(
                 "ADMIN_PASSWORD_CHANGED",
