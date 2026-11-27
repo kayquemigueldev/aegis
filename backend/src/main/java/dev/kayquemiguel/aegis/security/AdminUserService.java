@@ -1,6 +1,7 @@
 
 package dev.kayquemiguel.aegis.security;
 
+import dev.kayquemiguel.aegis.security.application.AdminUserReadPort;
 import dev.kayquemiguel.aegis.security.application.AdminUserView;
 
 import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
@@ -29,42 +30,25 @@ public class AdminUserService {
             );
 
     private final JdbcTemplate jdbc;
+    private final AdminUserReadPort readPort;
     private final PasswordEncoder encoder;
     private final SecurityAuditService audit;
 
     public AdminUserService(
             JdbcTemplate jdbc,
             PasswordEncoder encoder,
-            SecurityAuditService audit
+            SecurityAuditService audit,
+            AdminUserReadPort readPort
     ) {
         this.jdbc = jdbc;
         this.encoder = encoder;
         this.audit = audit;
+        this.readPort = readPort;
     }
 
     @Transactional(readOnly = true)
     public List<AdminUserView> listUsers() {
-        return jdbc.query(
-                """
-                SELECT id, username, role, enabled
-                FROM aegis_users
-                ORDER BY username
-                LIMIT 100
-                """,
-                (rs, rowNum) -> {
-                    UUID id = rs.getObject(
-                            "id", UUID.class
-                    );
-
-                    return new AdminUserView(
-                            id,
-                            rs.getString("username"),
-                            rs.getString("role"),
-                            rs.getBoolean("enabled"),
-                            sensorsOf(id)
-                    );
-                }
-        );
+        return readPort.listUsers();
     }
 
     @Transactional
@@ -292,7 +276,7 @@ public class AdminUserService {
                             rs.getString("username"),
                             rs.getString("role"),
                             rs.getBoolean("enabled"),
-                            sensorsOf(userId)
+                            readPort.sensorsOf(userId)
                     ),
                     userId
             );
@@ -313,19 +297,6 @@ public class AdminUserService {
                     "Administrator cannot be modified here"
             );
         }
-    }
-
-    private List<String> sensorsOf(UUID userId) {
-        return jdbc.queryForList(
-                """
-                SELECT sensor_id
-                FROM aegis_user_sensors
-                WHERE user_id = ?
-                ORDER BY sensor_id
-                """,
-                String.class,
-                userId
-        );
     }
 
     private void insertSensors(

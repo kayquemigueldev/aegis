@@ -1,0 +1,11 @@
+package dev.kayquemiguel.aegis.security.application;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface AdminUserReadPort {
+
+    List<AdminUserView> listUsers();
+
+    List<String> sensorsOf(UUID userId);
+}
