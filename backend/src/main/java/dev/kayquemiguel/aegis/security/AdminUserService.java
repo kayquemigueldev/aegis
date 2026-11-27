@@ -198,19 +198,7 @@ public class AdminUserService {
             );
         }
 
-        int updated = jdbc.update(
-                """
-                UPDATE aegis_users
-                SET password_hash = ?
-                WHERE username = ?
-                  AND password_hash = ?
-                  AND enabled = TRUE
-                  AND role = 'ADMIN'
-                """,
-                encoder.encode(newPassword),
-                username,
-                existingHash
-        );
+        int updated = writePort.updateAdminPassword(username, existingHash, encoder.encode(newPassword));
 
         if (updated != 1) {
             throw new ResponseStatusException(

@@ -16,4 +16,10 @@ public interface AdminUserWritePort {
     void deleteSensors(UUID userId);
 
     int setAnalystEnabled(UUID userId, boolean enabled);
+
+    int updateAdminPassword(
+            String username,
+            String existingHash,
+            String newPasswordHash
+    );
 }

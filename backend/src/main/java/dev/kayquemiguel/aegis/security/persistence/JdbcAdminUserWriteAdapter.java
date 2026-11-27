@@ -79,4 +79,25 @@ public class JdbcAdminUserWriteAdapter implements AdminUserWritePort {
                 userId
         );
     }
+
+    @Override
+    public int updateAdminPassword(
+            String username,
+            String existingHash,
+            String newPasswordHash
+    ) {
+        return jdbc.update(
+                """
+                UPDATE aegis_users
+                SET password_hash = ?
+                WHERE username = ?
+                  AND password_hash = ?
+                  AND enabled = TRUE
+                  AND role = 'ADMIN'
+                """,
+                newPasswordHash,
+                username,
+                existingHash
+        );
+    }
 }
