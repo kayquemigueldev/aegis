@@ -3,14 +3,13 @@ package dev.kayquemiguel.aegis.security;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.server.ResponseStatusException;
+import dev.kayquemiguel.aegis.security.application.AdminUserException;
 
 import java.util.List;
 import java.util.UUID;
@@ -75,9 +74,9 @@ class AdminPasswordRollbackIntegrationTest {
         SecurityContextHolder.setContext(context);
 
         try {
-            ResponseStatusException exception =
+            AdminUserException exception =
                     assertThrows(
-                            ResponseStatusException.class,
+                            AdminUserException.class,
                             () -> service.changeOwnPassword(
                                     username,
                                     "IncorrectCurrentPassword2026!",
@@ -86,8 +85,13 @@ class AdminPasswordRollbackIntegrationTest {
                     );
 
             assertEquals(
-                    HttpStatus.BAD_REQUEST,
-                    exception.getStatusCode()
+                    AdminUserException.Reason.INVALID_REQUEST,
+                    exception.reason()
+            );
+
+            assertEquals(
+                    "Current password is incorrect",
+                    exception.getMessage()
             );
 
             Long auditCount = jdbc.queryForObject(

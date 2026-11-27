@@ -10,11 +10,9 @@ import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
 
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -179,8 +177,8 @@ public class AdminUserService {
                 currentPassword,
                 existingHash
         )) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new AdminUserException(
+                    AdminUserException.Reason.INVALID_REQUEST,
                     "Current password is incorrect"
             );
         }
@@ -262,8 +260,8 @@ public class AdminUserService {
                 || password.getBytes(
                 StandardCharsets.UTF_8
         ).length > 72) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new AdminUserException(
+                    AdminUserException.Reason.INVALID_REQUEST,
                     "Password must have at least 16 "
                             + "characters and at most "
                             + "72 UTF-8 bytes"
