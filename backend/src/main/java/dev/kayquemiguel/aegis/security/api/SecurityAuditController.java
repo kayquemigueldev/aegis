@@ -2,6 +2,7 @@
 package dev.kayquemiguel.aegis.security.api;
 
 import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
+import dev.kayquemiguel.aegis.security.application.SecurityAuditReadPort;
 import dev.kayquemiguel.aegis.security.application.SecurityAuditService.InvalidAuditQueryException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -24,7 +25,7 @@ public class SecurityAuditController {
     }
 
     @GetMapping
-    public SecurityAuditService.AuditPage list(
+    public SecurityAuditReadPort.AuditPage list(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
             @RequestParam(required = false) String actor,

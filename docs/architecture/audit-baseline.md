@@ -10,7 +10,7 @@ of those roadmap tasks.
 
 ## Inventory
 
-Total Java files: **59**
+Total Java files: **61**
 
 | Module | Java files |
 |---|---|
@@ -19,7 +19,7 @@ Total Java files: **59**
 | ingestion | 3 |
 | observability | 3 |
 | root | 1 |
-| security | 10 |
+| security | 12 |
 
 ## Cross-module imports
 

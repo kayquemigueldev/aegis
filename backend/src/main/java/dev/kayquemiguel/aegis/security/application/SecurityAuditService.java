@@ -1,16 +1,12 @@
 
 package dev.kayquemiguel.aegis.security.application;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.OffsetDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -32,34 +28,15 @@ public class SecurityAuditService {
             "ADMIN_PASSWORD_CHANGED"
     );
 
-    private final JdbcTemplate jdbc;
     private final SecurityAuditWritePort auditWritePort;
+    private final SecurityAuditReadPort auditReadPort;
 
     public SecurityAuditService(
-            JdbcTemplate jdbc,
-            SecurityAuditWritePort auditWritePort
+            SecurityAuditWritePort auditWritePort,
+            SecurityAuditReadPort auditReadPort
     ) {
-        this.jdbc = jdbc;
         this.auditWritePort = auditWritePort;
-    }
-
-    public record AuditEvent(
-            UUID id,
-            String actorUsername,
-            String action,
-            UUID targetUserId,
-            String targetUsername,
-            String details,
-            OffsetDateTime occurredAt
-    ) {
-    }
-
-    public record AuditPage(
-            List<AuditEvent> content,
-            int page,
-            int size,
-            long totalElements
-    ) {
+        this.auditReadPort = auditReadPort;
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -107,7 +84,7 @@ public class SecurityAuditService {
     }
 
     @Transactional(readOnly = true)
-    public AuditPage findEvents(
+    public SecurityAuditReadPort.AuditPage findEvents(
             int page,
             int size,
             String actor,
@@ -137,77 +114,8 @@ public class SecurityAuditService {
             );
         }
 
-        StringBuilder where =
-                new StringBuilder(" WHERE 1 = 1");
-
-        List<Object> arguments = new ArrayList<>();
-
-        if (actor != null) {
-            where.append(" AND actor_username = ?");
-            arguments.add(actor);
-        }
-
-        if (action != null) {
-            where.append(" AND action = ?");
-            arguments.add(action);
-        }
-
-        Long count = jdbc.queryForObject(
-                "SELECT COUNT(*) "
-                        + "FROM aegis_security_audit_log"
-                        + where,
-                Long.class,
-                arguments.toArray()
-        );
-
-        String query = """
-                SELECT
-                    id,
-                    actor_username,
-                    action,
-                    target_user_id,
-                    target_username,
-                    details,
-                    occurred_at
-                FROM aegis_security_audit_log
-                """
-                + where
-                + """
-                 ORDER BY occurred_at DESC, id DESC
-                 LIMIT ? OFFSET ?
-                """;
-
-        List<Object> pageArguments =
-                new ArrayList<>(arguments);
-
-        pageArguments.add(size);
-        pageArguments.add(page * size);
-
-        List<AuditEvent> events = jdbc.query(
-                query,
-                (rs, rowNum) -> new AuditEvent(
-                        rs.getObject("id", UUID.class),
-                        rs.getString("actor_username"),
-                        rs.getString("action"),
-                        rs.getObject(
-                                "target_user_id",
-                                UUID.class
-                        ),
-                        rs.getString("target_username"),
-                        rs.getString("details"),
-                        rs.getObject(
-                                "occurred_at",
-                                OffsetDateTime.class
-                        )
-                ),
-                pageArguments.toArray()
-        );
-
-        return new AuditPage(
-                events,
-                page,
-                size,
-                count == null ? 0L : count
+        return auditReadPort.findEvents(
+                page, size, actor, action
         );
     }
 }
