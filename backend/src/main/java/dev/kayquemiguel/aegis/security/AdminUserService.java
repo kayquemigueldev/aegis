@@ -1,6 +1,7 @@
 
 package dev.kayquemiguel.aegis.security;
 
+import dev.kayquemiguel.aegis.security.application.AdminUserException;
 import dev.kayquemiguel.aegis.security.application.AdminUserReadPort;
 import dev.kayquemiguel.aegis.security.application.AdminUserWritePort;
 import dev.kayquemiguel.aegis.security.application.AdminUserView;
@@ -66,8 +67,8 @@ public class AdminUserService {
         try {
             writePort.insertAnalyst(id, username, encoder.encode(password));
         } catch (DuplicateKeyException ex) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
+            throw new AdminUserException(
+                    AdminUserException.Reason.CONFLICT,
                     "Username already exists"
             );
         }
