@@ -170,4 +170,20 @@ class ArchitectureRulesTest {
                 .check(classes);
     }
 
+
+    @Test
+    void securityApplicationMustNotDependOnJdbc() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.jdbc..",
+                        "java.sql..",
+                        "javax.sql.."
+                )
+                .check(classes);
+    }
+
 }
