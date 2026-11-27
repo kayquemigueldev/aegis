@@ -56,4 +56,25 @@ public class JdbcAdminUserReadAdapter
                 userId
         );
     }
+
+    @Override
+    public AdminUserView findUser(UUID userId) {
+            return jdbc.queryForObject(
+                    """
+                    SELECT id, username, role, enabled
+                    FROM aegis_users
+                    WHERE id = ?
+                    """,
+                    (rs, rowNum) -> new AdminUserView(
+                            rs.getObject(
+                                    "id", UUID.class
+                            ),
+                            rs.getString("username"),
+                            rs.getString("role"),
+                            rs.getBoolean("enabled"),
+                            sensorsOf(userId)
+                    ),
+                    userId
+            );
+    }
 }

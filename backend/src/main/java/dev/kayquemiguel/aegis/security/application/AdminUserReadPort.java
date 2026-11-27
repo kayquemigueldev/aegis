@@ -8,4 +8,5 @@ public interface AdminUserReadPort {
     List<AdminUserView> listUsers();
 
     List<String> sensorsOf(UUID userId);
+    AdminUserView findUser(UUID userId);
 }

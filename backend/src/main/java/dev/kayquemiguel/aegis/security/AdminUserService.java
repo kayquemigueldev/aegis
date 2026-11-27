@@ -263,23 +263,7 @@ public class AdminUserService {
 
     private AdminUserView findUser(UUID userId) {
         try {
-            return jdbc.queryForObject(
-                    """
-                    SELECT id, username, role, enabled
-                    FROM aegis_users
-                    WHERE id = ?
-                    """,
-                    (rs, rowNum) -> new AdminUserView(
-                            rs.getObject(
-                                    "id", UUID.class
-                            ),
-                            rs.getString("username"),
-                            rs.getString("role"),
-                            rs.getBoolean("enabled"),
-                            readPort.sensorsOf(userId)
-                    ),
-                    userId
-            );
+            return readPort.findUser(userId);
         } catch (EmptyResultDataAccessException ex) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
