@@ -1,6 +1,8 @@
 
 package dev.kayquemiguel.aegis.security;
 
+import dev.kayquemiguel.aegis.security.application.AdminUserView;
+
 import dev.kayquemiguel.aegis.security.application.SecurityAuditService;
 
 import org.springframework.dao.DuplicateKeyException;
@@ -40,17 +42,8 @@ public class AdminUserService {
         this.audit = audit;
     }
 
-    public record UserView(
-            UUID id,
-            String username,
-            String role,
-            boolean enabled,
-            List<String> sensors
-    ) {
-    }
-
     @Transactional(readOnly = true)
-    public List<UserView> listUsers() {
+    public List<AdminUserView> listUsers() {
         return jdbc.query(
                 """
                 SELECT id, username, role, enabled
@@ -63,7 +56,7 @@ public class AdminUserService {
                             "id", UUID.class
                     );
 
-                    return new UserView(
+                    return new AdminUserView(
                             id,
                             rs.getString("username"),
                             rs.getString("role"),
@@ -75,7 +68,7 @@ public class AdminUserService {
     }
 
     @Transactional
-    public UserView createAnalyst(
+    public AdminUserView createAnalyst(
             String username,
             String password,
             Set<String> sensors
@@ -116,7 +109,7 @@ public class AdminUserService {
                         + sensors.size()
         );
 
-        return new UserView(
+        return new AdminUserView(
                 id,
                 username,
                 "ANALYST",
@@ -127,7 +120,7 @@ public class AdminUserService {
 
 
     @Transactional
-    public UserView replaceSensors(
+    public AdminUserView replaceSensors(
             UUID userId,
             Set<String> sensors
     ) {
@@ -145,7 +138,7 @@ public class AdminUserService {
 
         insertSensors(userId, sensors);
 
-        UserView updatedUser = findUser(userId);
+        AdminUserView updatedUser = findUser(userId);
 
         audit.record(
                 "USER_SENSORS_UPDATED",
@@ -160,7 +153,7 @@ public class AdminUserService {
 
 
     @Transactional
-    public UserView setAnalystEnabled(
+    public AdminUserView setAnalystEnabled(
             UUID userId,
             boolean enabled
     ) {
@@ -182,7 +175,7 @@ public class AdminUserService {
             );
         }
 
-        UserView updatedUser = findUser(userId);
+        AdminUserView updatedUser = findUser(userId);
 
         audit.record(
                 "USER_STATUS_UPDATED",
@@ -284,7 +277,7 @@ public class AdminUserService {
         }
     }
 
-    private UserView findUser(UUID userId) {
+    private AdminUserView findUser(UUID userId) {
         try {
             return jdbc.queryForObject(
                     """
@@ -292,7 +285,7 @@ public class AdminUserService {
                     FROM aegis_users
                     WHERE id = ?
                     """,
-                    (rs, rowNum) -> new UserView(
+                    (rs, rowNum) -> new AdminUserView(
                             rs.getObject(
                                     "id", UUID.class
                             ),
@@ -312,7 +305,7 @@ public class AdminUserService {
     }
 
     private void requireAnalyst(UUID userId) {
-        UserView user = findUser(userId);
+        AdminUserView user = findUser(userId);
 
         if (!"ANALYST".equals(user.role())) {
             throw new ResponseStatusException(

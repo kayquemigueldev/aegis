@@ -1,6 +1,8 @@
 
 package dev.kayquemiguel.aegis.security.api;
 
+import dev.kayquemiguel.aegis.security.application.AdminUserView;
+
 import dev.kayquemiguel.aegis.security.AdminUserService;
 
 import jakarta.validation.Valid;
@@ -51,13 +53,13 @@ public class AdminUserController {
     }
 
     @GetMapping("/users")
-    public List<AdminUserService.UserView> listUsers() {
+    public List<AdminUserView> listUsers() {
         return service.listUsers();
     }
 
     @PostMapping("/users")
     @ResponseStatus(HttpStatus.CREATED)
-    public AdminUserService.UserView createAnalyst(
+    public AdminUserView createAnalyst(
             @Valid @RequestBody CreateAnalystRequest request
     ) {
         return service.createAnalyst(
@@ -68,7 +70,7 @@ public class AdminUserController {
     }
 
     @PutMapping("/users/{id}/sensors")
-    public AdminUserService.UserView replaceSensors(
+    public AdminUserView replaceSensors(
             @PathVariable UUID id,
             @Valid @RequestBody ReplaceSensorsRequest request
     ) {
@@ -79,7 +81,7 @@ public class AdminUserController {
     }
 
     @PatchMapping("/users/{id}/enabled")
-    public AdminUserService.UserView setEnabled(
+    public AdminUserView setEnabled(
             @PathVariable UUID id,
             @Valid @RequestBody SetEnabledRequest request
     ) {
