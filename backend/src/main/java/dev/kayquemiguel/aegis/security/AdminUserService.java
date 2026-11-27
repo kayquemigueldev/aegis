@@ -160,8 +160,8 @@ public class AdminUserService {
         try {
             existingHash = readPort.activeAdminPasswordHash(username);
         } catch (EmptyResultDataAccessException ex) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
+            throw new AdminUserException(
+                    AdminUserException.Reason.FORBIDDEN,
                     "Active administrator required"
             );
         }
@@ -220,8 +220,8 @@ public class AdminUserService {
         AdminUserView user = findUser(userId);
 
         if (!"ANALYST".equals(user.role())) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
+            throw new AdminUserException(
+                    AdminUserException.Reason.FORBIDDEN,
                     "Administrator cannot be modified here"
             );
         }
