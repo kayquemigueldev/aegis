@@ -33,9 +33,14 @@ public class SecurityAuditService {
     );
 
     private final JdbcTemplate jdbc;
+    private final SecurityAuditWritePort auditWritePort;
 
-    public SecurityAuditService(JdbcTemplate jdbc) {
+    public SecurityAuditService(
+            JdbcTemplate jdbc,
+            SecurityAuditWritePort auditWritePort
+    ) {
         this.jdbc = jdbc;
+        this.auditWritePort = auditWritePort;
     }
 
     public record AuditEvent(
@@ -91,18 +96,7 @@ public class SecurityAuditService {
             );
         }
 
-        jdbc.update(
-                """
-                INSERT INTO aegis_security_audit_log (
-                    id,
-                    actor_username,
-                    action,
-                    target_user_id,
-                    target_username,
-                    details
-                )
-                VALUES (?, ?, ?, ?, ?, ?)
-                """,
+        auditWritePort.insert(
                 UUID.randomUUID(),
                 authentication.getName(),
                 action,
