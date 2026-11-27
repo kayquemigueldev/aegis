@@ -189,8 +189,8 @@ public class AdminUserService {
                 newPassword,
                 existingHash
         )) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new AdminUserException(
+                    AdminUserException.Reason.INVALID_REQUEST,
                     "New password must be different"
             );
         }
@@ -198,8 +198,8 @@ public class AdminUserService {
         int updated = writePort.updateAdminPassword(username, existingHash, encoder.encode(newPassword));
 
         if (updated != 1) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
+            throw new AdminUserException(
+                    AdminUserException.Reason.CONFLICT,
                     "Password changed concurrently"
             );
         }
