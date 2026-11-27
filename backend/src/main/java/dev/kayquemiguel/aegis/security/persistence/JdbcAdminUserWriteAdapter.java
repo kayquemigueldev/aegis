@@ -4,6 +4,7 @@ import dev.kayquemiguel.aegis.security.application.AdminUserWritePort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import java.util.Set;
 import java.util.UUID;
 
 @Repository
@@ -33,5 +34,24 @@ public class JdbcAdminUserWriteAdapter implements AdminUserWritePort {
                     username,
                     passwordHash
             );
+    }
+
+    @Override
+    public void insertSensors(
+            UUID userId,
+            Set<String> sensors
+    ) {
+        for (String sensorId : sensors) {
+            jdbc.update(
+                    """
+                    INSERT INTO aegis_user_sensors (
+                        user_id, sensor_id
+                    )
+                    VALUES (?, ?)
+                    """,
+                    userId,
+                    sensorId
+            );
+        }
     }
 }

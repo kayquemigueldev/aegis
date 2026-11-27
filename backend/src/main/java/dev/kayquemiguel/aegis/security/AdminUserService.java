@@ -76,7 +76,7 @@ public class AdminUserService {
             );
         }
 
-        insertSensors(id, sensors);
+        writePort.insertSensors(id, sensors);
 
         audit.record(
                 "USER_CREATED",
@@ -113,7 +113,7 @@ public class AdminUserService {
                 userId
         );
 
-        insertSensors(userId, sensors);
+        writePort.insertSensors(userId, sensors);
 
         AdminUserView updatedUser = findUser(userId);
 
@@ -253,24 +253,6 @@ public class AdminUserService {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Administrator cannot be modified here"
-            );
-        }
-    }
-
-    private void insertSensors(
-            UUID userId,
-            Set<String> sensors
-    ) {
-        for (String sensorId : sensors) {
-            jdbc.update(
-                    """
-                    INSERT INTO aegis_user_sensors (
-                        user_id, sensor_id
-                    )
-                    VALUES (?, ?)
-                    """,
-                    userId,
-                    sensorId
             );
         }
     }
