@@ -65,4 +65,18 @@ public class JdbcAdminUserWriteAdapter implements AdminUserWritePort {
                 userId
         );
     }
+
+    @Override
+    public int setAnalystEnabled(UUID userId, boolean enabled) {
+        return jdbc.update(
+                """
+                UPDATE aegis_users
+                SET enabled = ?
+                WHERE id = ?
+                  AND role = 'ANALYST'
+                """,
+                enabled,
+                userId
+        );
+    }
 }

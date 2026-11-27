@@ -128,16 +128,7 @@ public class AdminUserService {
             UUID userId,
             boolean enabled
     ) {
-        int updated = jdbc.update(
-                """
-                UPDATE aegis_users
-                SET enabled = ?
-                WHERE id = ?
-                  AND role = 'ANALYST'
-                """,
-                enabled,
-                userId
-        );
+        int updated = writePort.setAnalystEnabled(userId, enabled);
 
         if (updated == 0) {
             throw new ResponseStatusException(
