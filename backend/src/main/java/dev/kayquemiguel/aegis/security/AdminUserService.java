@@ -232,8 +232,8 @@ public class AdminUserService {
     ) {
         if (value == null
                 || !IDENTIFIER.matcher(value).matches()) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new AdminUserException(
+                    AdminUserException.Reason.INVALID_REQUEST,
                     "Invalid identifier"
             );
         }
@@ -243,8 +243,8 @@ public class AdminUserService {
             Set<String> sensors
     ) {
         if (sensors == null || sensors.size() > 100) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw new AdminUserException(
+                    AdminUserException.Reason.INVALID_REQUEST,
                     "Invalid sensor collection"
             );
         }
