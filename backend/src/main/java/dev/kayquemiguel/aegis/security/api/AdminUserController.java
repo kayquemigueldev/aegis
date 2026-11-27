@@ -3,7 +3,7 @@ package dev.kayquemiguel.aegis.security.api;
 
 import dev.kayquemiguel.aegis.security.application.AdminUserView;
 
-import dev.kayquemiguel.aegis.security.AdminUserService;
+import dev.kayquemiguel.aegis.security.application.AdminUserService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
