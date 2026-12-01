@@ -286,3 +286,28 @@ documentada na revisão da Sprint 059.
 
 A confirmação do CI e a aceitação formal
 permanecem pendentes.
+
+## Revisão complementar — 2026-12-01
+
+| ID | Estado atual | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — nova branch validada localmente; aguardando PR, CI e aceite formal | `docs/architecture/aegis-014-security-boundaries-2026-12-01.md` |
+
+Evidências complementares:
+- PR #45 da Sprint 059 integrado à `main`.
+- Branch `feature/aegis-014-security-boundaries`.
+- HEAD `b87e816`, com 36 commits exclusivos.
+- 26 arquivos alterados em relação à base.
+- 340 testes aprovados em 51 suítes.
+- 13 regras ArchUnit aprovadas.
+- 67 arquivos Java auditados, zero violações
+  e três observações estruturais.
+- Aplicação administrativa sem dependências Spring DAO.
+- Testes de regressão para administradores
+  inexistentes e desativados.
+
+A revisão da Sprint 057 e a Sprint 059
+permanecem preservadas como histórico.
+
+Não encerrar AEGIS-014 antes da análise do
+novo PR, do CI e da decisão formal de aceite.

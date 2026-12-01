@@ -81,3 +81,25 @@ Aceitação formal pendente de:
 - Decisão de encerramento da issue.
 
 Não encerrar automaticamente a AEGIS-014.
+
+## Revisão complementar — 2026-12-01
+
+A revisão acima permanece como registro histórico
+da Sprint 059, realizada em 2026-11-27.
+
+A issue AEGIS-014 registra que o PR #45 da Sprint 059
+foi posteriormente integrado à `main`.
+
+A branch `feature/aegis-014-security-boundaries`
+acrescentou 36 commits dedicados às fronteiras de
+segurança e à preservação dos contratos de erro.
+
+Nova validação local: 340 testes aprovados,
+13 testes ArchUnit e auditoria de 67 arquivos Java
+sem violações das regras configuradas.
+
+Relatório complementar:
+`docs/architecture/aegis-014-security-boundaries-2026-12-01.md`.
+
+A nova integração, o CI e o aceite formal
+permanecem pendentes.
