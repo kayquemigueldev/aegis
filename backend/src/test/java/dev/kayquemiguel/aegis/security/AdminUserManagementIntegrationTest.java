@@ -1,6 +1,8 @@
 
 package dev.kayquemiguel.aegis.security;
 
+import dev.kayquemiguel.aegis.security.application.AdminUserException;
+import dev.kayquemiguel.aegis.security.application.AdminUserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -37,6 +41,9 @@ class AdminUserManagementIntegrationTest {
 
     @Autowired
     private PasswordEncoder encoder;
+
+    @Autowired
+    private AdminUserService service;
 
     private String createAccount(String role) {
         String username =
@@ -354,6 +361,89 @@ class AdminUserManagementIntegrationTest {
                                 ))
                 )
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void shouldRejectPasswordChangeForMissingAdministrator() {
+        String username = "missing-admin-" + UUID.randomUUID();
+
+        AdminUserException failure = assertThrows(
+                AdminUserException.class,
+                () -> service.changeOwnPassword(
+                        username,
+                        PASSWORD,
+                        "UpdatedAdminPassword2026!"
+                )
+        );
+
+        assertEquals(
+                AdminUserException.Reason.FORBIDDEN,
+                failure.reason()
+        );
+
+        assertEquals(
+                "Active administrator required",
+                failure.getMessage()
+        );
+    }
+
+    @Test
+    void shouldRejectPasswordChangeForDisabledAdministrator() {
+        String admin = createAccount("ADMIN");
+        UUID id = userId(admin);
+
+        String originalHash = jdbc.queryForObject(
+                "SELECT password_hash FROM aegis_users WHERE id = ?",
+                String.class,
+                id
+        );
+
+        int disabled = jdbc.update(
+                "UPDATE aegis_users SET enabled = FALSE WHERE id = ?",
+                id
+        );
+
+        assertEquals(1, disabled);
+
+        AdminUserException failure = assertThrows(
+                AdminUserException.class,
+                () -> service.changeOwnPassword(
+                        admin,
+                        PASSWORD,
+                        "UpdatedAdminPassword2026!"
+                )
+        );
+
+        assertEquals(
+                AdminUserException.Reason.FORBIDDEN,
+                failure.reason()
+        );
+
+        assertEquals(
+                "Active administrator required",
+                failure.getMessage()
+        );
+
+        String storedHash = jdbc.queryForObject(
+                "SELECT password_hash FROM aegis_users WHERE id = ?",
+                String.class,
+                id
+        );
+
+        assertEquals(originalHash, storedHash);
+
+        Long auditCount = jdbc.queryForObject(
+                """
+                SELECT COUNT(*)
+                FROM aegis_security_audit_log
+                WHERE target_user_id = ?
+                  AND action = 'ADMIN_PASSWORD_CHANGED'
+                """,
+                Long.class,
+                id
+        );
+
+        assertEquals(0L, auditCount);
     }
 
     @Test

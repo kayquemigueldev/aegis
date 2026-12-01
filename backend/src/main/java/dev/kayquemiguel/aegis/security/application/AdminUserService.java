@@ -1,7 +1,6 @@
 
 package dev.kayquemiguel.aegis.security.application;
 
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -138,16 +137,14 @@ public class AdminUserService {
     ) {
         validatePassword(newPassword);
 
-        String existingHash;
-
-        try {
-            existingHash = readPort.activeAdminPasswordHash(username);
-        } catch (EmptyResultDataAccessException ex) {
-            throw new AdminUserException(
-                    AdminUserException.Reason.FORBIDDEN,
-                    "Active administrator required"
-            );
-        }
+        String existingHash = readPort
+                .activeAdminPasswordHash(username)
+                .orElseThrow(
+                        () -> new AdminUserException(
+                                AdminUserException.Reason.FORBIDDEN,
+                                "Active administrator required"
+                        )
+                );
 
         UUID adminId = readPort.findAdminIdByUsername(username);
 

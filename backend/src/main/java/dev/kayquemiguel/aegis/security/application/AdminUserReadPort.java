@@ -11,7 +11,7 @@ public interface AdminUserReadPort {
     List<String> sensorsOf(UUID userId);
     Optional<AdminUserView> findUser(UUID userId);
 
-    String activeAdminPasswordHash(String username);
+    Optional<String> activeAdminPasswordHash(String username);
 
     UUID findAdminIdByUsername(String username);
 }

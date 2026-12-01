@@ -85,8 +85,9 @@ public class JdbcAdminUserReadAdapter
     }
 
     @Override
-    public String activeAdminPasswordHash(String username) {
-        return jdbc.queryForObject(
+    public Optional<String> activeAdminPasswordHash(String username) {
+        try {
+            return Optional.ofNullable(jdbc.queryForObject(
                     """
                     SELECT password_hash
                     FROM aegis_users
@@ -96,7 +97,10 @@ public class JdbcAdminUserReadAdapter
                     """,
                     String.class,
                     username
-            );
+            ));
+        } catch (EmptyResultDataAccessException ex) {
+            return Optional.empty();
+        }
     }
 
     @Override
