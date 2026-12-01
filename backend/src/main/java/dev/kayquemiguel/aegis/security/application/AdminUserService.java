@@ -189,14 +189,12 @@ public class AdminUserService {
     }
 
     private AdminUserView findUser(UUID userId) {
-        try {
-            return readPort.findUser(userId);
-        } catch (EmptyResultDataAccessException ex) {
-            throw new AdminUserException(
-                    AdminUserException.Reason.NOT_FOUND,
-                    "User not found"
-            );
-        }
+        return readPort.findUser(userId).orElseThrow(
+                () -> new AdminUserException(
+                        AdminUserException.Reason.NOT_FOUND,
+                        "User not found"
+                )
+        );
     }
 
     private void requireAnalyst(UUID userId) {

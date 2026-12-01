@@ -2,10 +2,12 @@ package dev.kayquemiguel.aegis.security.persistence;
 
 import dev.kayquemiguel.aegis.security.application.AdminUserReadPort;
 import dev.kayquemiguel.aegis.security.application.AdminUserView;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -58,8 +60,9 @@ public class JdbcAdminUserReadAdapter
     }
 
     @Override
-    public AdminUserView findUser(UUID userId) {
-            return jdbc.queryForObject(
+    public Optional<AdminUserView> findUser(UUID userId) {
+        try {
+            return Optional.ofNullable(jdbc.queryForObject(
                     """
                     SELECT id, username, role, enabled
                     FROM aegis_users
@@ -75,7 +78,10 @@ public class JdbcAdminUserReadAdapter
                             sensorsOf(userId)
                     ),
                     userId
-            );
+            ));
+        } catch (EmptyResultDataAccessException ex) {
+            return Optional.empty();
+        }
     }
 
     @Override
