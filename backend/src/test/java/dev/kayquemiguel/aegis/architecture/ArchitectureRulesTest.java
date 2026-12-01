@@ -172,6 +172,15 @@ class ArchitectureRulesTest {
 
 
     @Test
+    void securityApplicationMustNotDependOnSpringDao() {
+        noClasses().that()
+                .resideInAPackage("..security.application..")
+                .should().dependOnClassesThat()
+                .resideInAPackage("org.springframework.dao..")
+                .check(classes);
+    }
+
+    @Test
     void securityApplicationMustNotDependOnJdbc() {
         noClasses()
                 .that()
