@@ -1,6 +1,8 @@
 package dev.kayquemiguel.aegis.security.persistence;
 
+import dev.kayquemiguel.aegis.security.application.AdminUserException;
 import dev.kayquemiguel.aegis.security.application.AdminUserWritePort;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -22,7 +24,8 @@ public class JdbcAdminUserWriteAdapter implements AdminUserWritePort {
             String username,
             String passwordHash
     ) {
-        jdbc.update(
+        try {
+            jdbc.update(
                     """
                     INSERT INTO aegis_users (
                         id, username, password_hash,
@@ -34,6 +37,12 @@ public class JdbcAdminUserWriteAdapter implements AdminUserWritePort {
                     username,
                     passwordHash
             );
+        } catch (DuplicateKeyException ex) {
+            throw new AdminUserException(
+                    AdminUserException.Reason.CONFLICT,
+                    "Username already exists"
+            );
+        }
     }
 
     @Override

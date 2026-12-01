@@ -1,7 +1,6 @@
 
 package dev.kayquemiguel.aegis.security.application;
 
-import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -55,14 +54,7 @@ public class AdminUserService {
 
         UUID id = UUID.randomUUID();
 
-        try {
-            writePort.insertAnalyst(id, username, encoder.encode(password));
-        } catch (DuplicateKeyException ex) {
-            throw new AdminUserException(
-                    AdminUserException.Reason.CONFLICT,
-                    "Username already exists"
-            );
-        }
+        writePort.insertAnalyst(id, username, encoder.encode(password));
 
         writePort.insertSensors(id, sensors);
 
