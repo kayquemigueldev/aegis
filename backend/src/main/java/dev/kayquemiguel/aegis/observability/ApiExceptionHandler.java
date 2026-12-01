@@ -1,5 +1,6 @@
 package dev.kayquemiguel.aegis.observability;
 
+import dev.kayquemiguel.aegis.security.application.AdminUserException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +13,27 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+
+    @ExceptionHandler(AdminUserException.class)
+    public ResponseEntity<ApiErrorResponse> adminUserException(
+            AdminUserException exception,
+            HttpServletRequest request
+    ) {
+        HttpStatus status = switch (exception.reason()) {
+            case INVALID_REQUEST -> HttpStatus.BAD_REQUEST;
+            case FORBIDDEN -> HttpStatus.FORBIDDEN;
+            case NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case CONFLICT -> HttpStatus.CONFLICT;
+        };
+
+        return statusException(
+                new ResponseStatusException(
+                        status,
+                        exception.getMessage()
+                ),
+                request
+        );
+    }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ApiErrorResponse> statusException(

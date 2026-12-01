@@ -52,3 +52,28 @@ Aceitação formal: pendente da revisão do PR e CI.
 
 As observações e limitações constam
 do relatório técnico da Sprint 059.
+
+## Revisão complementar — 2026-12-01
+
+| Requisitos | Roadmap | Evidência atualizada |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | `docs/architecture/aegis-014-security-boundaries-2026-12-01.md` |
+
+Componentes adicionais revisados:
+- `security.api`
+- `security.application`
+- `security.persistence`
+- `AdminUserReadPort`
+- `AdminUserWritePort`
+- `JdbcAdminUserReadAdapter`
+- `JdbcAdminUserWriteAdapter`
+- `ArchitectureRulesTest`
+
+Validação local complementar:
+340 testes aprovados em 51 suítes,
+incluindo 13 testes ArchUnit.
+
+Zero violações arquiteturais detectadas;
+três observações estruturais permanecem.
+
+Aceitação formal: pendente do novo PR e CI.

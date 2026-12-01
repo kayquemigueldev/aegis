@@ -131,4 +131,78 @@ class ArchitectureRulesTest {
                 .check(classes);
     }
 
+
+    @Test
+    void securityApplicationMustNotDependOnHttpOrApi() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.http..",
+                        "org.springframework.web..",
+                        "..security.api.."
+                )
+                .check(classes);
+    }
+
+
+    @Test
+    void securityApplicationMustNotDependOnPersistence() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..security.persistence..")
+                .check(classes);
+    }
+
+    @Test
+    void securityApiMustNotDependOnPersistence() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.api..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..security.persistence..")
+                .check(classes);
+    }
+
+
+    @Test
+    void securityApplicationMustNotDependOnSpringDao() {
+        noClasses().that()
+                .resideInAPackage("..security.application..")
+                .should().dependOnClassesThat()
+                .resideInAPackage("org.springframework.dao..")
+                .check(classes);
+    }
+
+    @Test
+    void securityApplicationMustNotDependOnJdbc() {
+        noClasses()
+                .that()
+                .resideInAPackage("..security.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.jdbc..",
+                        "java.sql..",
+                        "javax.sql.."
+                )
+                .check(classes);
+    }
+
+    @Test
+    void adminUserServiceMustRemainInApplicationLayer() {
+        com.tngtech.archunit.lang.syntax.ArchRuleDefinition
+                .classes()
+                .that()
+                .haveSimpleName("AdminUserService")
+                .should()
+                .resideInAPackage("..security.application..")
+                .check(classes);
+    }
 }
