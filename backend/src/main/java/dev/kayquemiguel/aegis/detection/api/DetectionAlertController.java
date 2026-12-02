@@ -63,7 +63,7 @@ public class DetectionAlertController {
                         page,
                         size,
                         authentication
-                ).map(DetectionAlertResponse::from)
+                )
         );
     }
 

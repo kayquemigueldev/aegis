@@ -2,10 +2,6 @@
 package dev.kayquemiguel.aegis.detection.application;
 
 import dev.kayquemiguel.aegis.security.SensorAccessPolicy;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,23 +25,17 @@ public class DetectionAlertQueryService {
     }
 
     @Transactional(readOnly = true)
-    public Page<DetectionAlertView> search(
+    public DetectionAlertPage<DetectionAlertView> search(
             String sensorId,
             String ruleId,
             int page,
             int size,
             Authentication authentication
     ) {
-        Pageable pageable = PageRequest.of(
-                page,
-                size,
-                Sort.by(
-                        Sort.Order.desc("detectedAt"),
-                        Sort.Order.desc("id")
-                )
-        );
+        DetectionAlertPageRequest request =
+                new DetectionAlertPageRequest(page, size);
 
-        Page<DetectionAlertView> result;
+        DetectionAlertPage<DetectionAlertView> result;
 
         if (sensorId != null) {
             // Nao basta confiar no filtro fornecido
@@ -59,12 +49,12 @@ public class DetectionAlertQueryService {
                 result = repository.findBySensorIdAndRuleId(
                         sensorId,
                         ruleId,
-                        pageable
+                        request
                 );
             } else {
                 result = repository.findBySensorId(
                         sensorId,
-                        pageable
+                        request
                 );
             }
 
@@ -73,10 +63,10 @@ public class DetectionAlertQueryService {
             if (ruleId != null) {
                 result = repository.findByRuleId(
                         ruleId,
-                        pageable
+                        request
                 );
             } else {
-                result = repository.findAll(pageable);
+                result = repository.findAll(request);
             }
 
         } else {
@@ -94,18 +84,18 @@ public class DetectionAlertQueryService {
                     );
 
             if (permitted.isEmpty()) {
-                result = Page.empty(pageable);
+                result = DetectionAlertPage.empty(request);
             } else if (ruleId != null) {
                 result =
                         repository.findBySensorIdInAndRuleId(
                                 permitted,
                                 ruleId,
-                                pageable
+                                request
                         );
             } else {
                 result = repository.findBySensorIdIn(
                         permitted,
-                        pageable
+                        request
                 );
             }
         }

@@ -119,6 +119,17 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void detectionApplicationMustNotDependOnSpringData() {
+        noClasses()
+                .that()
+                .resideInAPackage("..detection.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("org.springframework.data..")
+                .check(classes);
+    }
+
+    @Test
     void detectionApplicationMustNotDependOnAdapters() {
         noClasses()
                 .that()
