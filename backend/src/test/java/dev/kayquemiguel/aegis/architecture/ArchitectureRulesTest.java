@@ -105,6 +105,20 @@ class ArchitectureRulesTest {
 
 
     @Test
+    void detectionApplicationMustNotDependOnHttp() {
+        noClasses()
+                .that()
+                .resideInAPackage("..detection.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.http..",
+                        "org.springframework.web.."
+                )
+                .check(classes);
+    }
+
+    @Test
     void detectionApplicationMustNotDependOnAdapters() {
         noClasses()
                 .that()

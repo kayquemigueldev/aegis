@@ -1,15 +1,14 @@
 package dev.kayquemiguel.aegis.detection.api;
 
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertAccessDeniedException;
 import dev.kayquemiguel.aegis.detection.application.DetectionAlertQueryService;
 
 import dev.kayquemiguel.aegis.detection.application.DetectionAlertReadPort;
 import dev.kayquemiguel.aegis.security.SensorAccessPolicy;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -45,9 +44,9 @@ class DetectionAlertQueryServiceSecurityTest {
                         )
                 );
 
-        ResponseStatusException exception =
+        DetectionAlertAccessDeniedException exception =
                 assertThrows(
-                        ResponseStatusException.class,
+                        DetectionAlertAccessDeniedException.class,
                         () -> service.search(
                                 null,
                                 null,
@@ -58,8 +57,8 @@ class DetectionAlertQueryServiceSecurityTest {
                 );
 
         assertEquals(
-                HttpStatus.FORBIDDEN,
-                exception.getStatusCode()
+                "Alert access denied",
+                exception.getMessage()
         );
 
         verifyNoInteractions(readPort);
