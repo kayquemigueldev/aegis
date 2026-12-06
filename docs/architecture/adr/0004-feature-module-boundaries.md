@@ -1,0 +1,197 @@
+# ADR 0004 — Fronteiras internas dos módulos AEGIS
+
+Data: 2026-12-05.
+
+Status: PROPOSTA — sujeita à revisão e aceite no PR.
+
+Issue: AEGIS-014.
+
+Branch: `feature/aegis-014-detection-boundaries`.
+
+HEAD de referência: `8b5fec7`.
+
+## 1. Contexto
+
+O AEGIS utiliza uma arquitetura de monólito modular,
+com organização por responsabilidade funcional
+e separação interna entre interfaces, aplicação,
+persistência e domínio.
+
+A auditoria estática atual registra três observações:
+
+1. Interfaces REST dentro de `detection/api`.
+2. Adaptadores de persistência dentro de
+   `detection/persistence`.
+3. Classes de API, aplicação e infraestrutura
+   sob a árvore do módulo `security`.
+
+As observações são geradas pela presença das
+estruturas de diretórios e não representam,
+isoladamente, violações arquiteturais.
+
+## 2. Decisão proposta
+
+Preservar a organização por módulos funcionais,
+mantendo as fronteiras internas explícitas.
+
+Não mover classes apenas para eliminar
+observações baseadas na localização de pacotes.
+
+A aceitação dessa organização depende de
+contratos claros, dependências controladas,
+testes de regressão e revisão formal.
+
+### 2.1 Detection API
+
+Manter controladores REST e DTOs HTTP em
+`detection/api`.
+
+Responsabilidades:
+
+- Validar entradas HTTP.
+- Traduzir autenticação para contexto de aplicação.
+- Adaptar respostas e erros ao protocolo HTTP.
+- Impedir dependência direta de controladores
+  de alertas em persistência.
+
+A API pode depender dos contratos de aplicação
+e dos serviços de segurança necessários.
+
+### 2.2 Detection Application
+
+Manter os serviços e contratos de consulta em
+`detection/application`.
+
+Responsabilidades:
+
+- Orquestrar consultas.
+- Aplicar regras de escopo e autorização.
+- Utilizar portas de leitura.
+- Não conhecer DTOs HTTP, Spring Data ou
+  tipos do Spring Security.
+
+A conversão de `Authentication` para
+`DetectionAlertAccessContext` ocorre na API.
+
+O contexto deve ser produzido por código
+confiável do servidor, nunca diretamente
+a partir de campos controlados pelo cliente.
+
+### 2.3 Detection Persistence
+
+Manter adaptadores e entidades de armazenamento
+em `detection/persistence`.
+
+Responsabilidades:
+
+- Implementar contratos de acesso a dados.
+- Isolar tecnologias de persistência.
+- Converter entidades para modelos de leitura.
+- Não expor entidades JPA como respostas públicas.
+
+A aplicação não deve depender de adaptadores
+concretos nem de tipos Spring Data.
+
+### 2.4 Security
+
+Manter as responsabilidades de segurança
+agrupadas no módulo funcional `security`,
+preservando seus subpacotes especializados.
+
+- `security/api`: controladores de segurança.
+- `security/application`: serviços e portas.
+- `security/persistence`: adaptadores JDBC.
+- Raiz de `security`: componentes de integração
+  com autenticação e configuração existentes.
+
+O agrupamento funcional não autoriza
+dependências arbitrárias entre camadas.
+
+Dependências residuais devem continuar
+sujeitas a revisão específica.
+
+## 3. Evidências disponíveis
+
+Na validação local anterior:
+
+- 370 testes aprovados em 57 suítes.
+- 17 regras ArchUnit aprovadas.
+- Zero falhas, erros ou testes ignorados.
+- 73 arquivos Java de produção auditados.
+- Zero violações das regras de importação
+  atualmente configuradas.
+- Três observações estruturais mantidas.
+- PostgreSQL 17 isolado e Flyway V1-V10.
+
+Esses resultados são evidência local e não
+substituem os checks do GitHub Actions.
+
+## 4. Regras de regressão relevantes
+
+- `detectionApplicationMustNotDependOnHttp`
+- `detectionApplicationMustNotDependOnSpringData`
+- `detectionApplicationMustNotDependOnSecurityFrameworkOrModule`
+- `detectionApplicationMustNotDependOnAdapters`
+- `detectionAlertControllerMustNotDependOnPersistence`
+- `securityApplicationMustNotDependOnHttpOrApi`
+- `securityApplicationMustNotDependOnPersistence`
+- `securityApiMustNotDependOnPersistence`
+
+Essas regras protegem dependências específicas;
+não comprovam isolamento absoluto entre módulos.
+
+## 5. Consequências
+
+Vantagens:
+
+- Organização funcional consistente.
+- Menor necessidade de movimentação de pacotes.
+- Contratos internos mais explícitos.
+- Proteção automatizada contra regressões
+  arquiteturais selecionadas.
+
+Trade-offs:
+
+- API e infraestrutura continuam fisicamente
+  dentro de seus módulos funcionais.
+- A auditoria continuará mostrando três
+  observações estruturais.
+- Revisões adicionais ainda serão necessárias
+  para fluxos não cobertos pelas regras.
+
+## 6. Limitações
+
+A auditoria baseada em imports não demonstra
+todos os fluxos de execução e dependências.
+
+A presença de regras ArchUnit não substitui:
+
+- Revisão manual de dependências.
+- Verificação de chamadas HTTP e autorização.
+- Análise de contratos e efeitos de persistência.
+- Testes de integração.
+- Validação do CI e revisão do Pull Request.
+
+Nenhuma das três observações será removida
+artificialmente do auditor para aparentar
+conformidade superior à verificada.
+
+## 7. Critérios para aceitação
+
+A proposta poderá ser aceita após:
+
+1. Revisão do diff e das fronteiras descritas.
+2. Validação dos testes aplicáveis no PR.
+3. Aprovação de Backend CI e OSV-Scanner.
+4. Revisão dos critérios formais da AEGIS-014.
+5. Decisão explícita de aceite.
+
+A criação desta ADR não encerra a AEGIS-014.
+
+## 8. Referências
+
+- `docs/architecture/module-contracts.md`
+- `docs/architecture/audit-baseline.md`
+- `docs/architecture/adr/0001-modular-monolith.md`
+- `docs/architecture/sprint-059-aegis-014-review.md`
+- `docs/architecture/aegis-014-security-boundaries-2026-12-01.md`
