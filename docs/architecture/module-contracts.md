@@ -93,8 +93,8 @@ Limitações:
   `DetectionAlertWritePort`.
 - `DurableAuthenticationProcessor` utiliza
   `DurableAuthenticationPersistencePort`.
-- `ImportRunRepository` ainda reside no pacote
-  `detection.pipeline` apesar de utilizar JDBC.
+- `ImportRunRepository` implementa `ImportRunPort`
+  em `detection.persistence`, isolando JDBC.
 - O pipeline continua utilizando recursos Spring;
   independência completa não foi demonstrada.
 - A revisão integral de contratos permanece pendente.

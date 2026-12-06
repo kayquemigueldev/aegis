@@ -7,7 +7,9 @@ Estado: PARCIAL — aguardando PR, CI e aceite formal.
 
 Branch: `feature/aegis-014-pipeline-boundaries`.
 Base: `e470336`.
-HEAD validado: `402fa90`.
+HEAD da validação anterior: `402fa90`.
+Base da realocação: `355871b`.
+A realocação foi validada localmente antes de seu commit.
 
 ## 1. Objetivo
 
@@ -36,6 +38,8 @@ Commit: `dbfa2f8`.
 - `SuricataDetectionPipeline` utiliza a porta.
 - Idempotência e recuperação verificadas por testes.
 - SQL original e comportamento transacional preservados.
+- `ImportRunRepository` realocado para
+  `detection.persistence` em validação complementar.
 
 ### Autenticação durável
 
@@ -59,8 +63,8 @@ Ambiente:
 
 Validação:
 - `./mvnw -q clean verify`.
-- 373 testes em 57 suítes.
-- 20 regras ArchUnit aprovadas.
+- 374 testes em 57 suítes.
+- 21 regras ArchUnit aprovadas.
 - Zero falhas, erros ou testes ignorados.
 
 Auditoria:
@@ -76,8 +80,9 @@ ambiente.
 
 ## 4. Limitações remanescentes
 
-- `ImportRunRepository` permanece em
-  `detection.pipeline`, embora utilize JDBC.
+- A realocação do repositório JDBC foi validada
+  localmente; CI remoto e revisão do Pull Request
+  continuam pendentes.
 - `ImportRunPort` utiliza o contrato `ImportReport`
   do módulo de ingestão; revisar também na AEGIS-015.
 - A orquestração ainda utiliza componentes Spring.
@@ -91,7 +96,8 @@ ambiente.
 ## 5. Próximos critérios
 
 1. Revisar o diff completo contra `main`.
-2. Revisar o posicionamento de `ImportRunRepository`.
+2. Confirmar a realocação de `ImportRunRepository`
+   durante a revisão do Pull Request.
 3. Publicar a branch e abrir PR vinculado à issue #14.
 4. Confirmar Backend CI e OSV-Scanner PR Scan.
 5. Revisar a ADR 0004 e as limitações restantes.

@@ -1,5 +1,5 @@
 
-package dev.kayquemiguel.aegis.detection.pipeline;
+package dev.kayquemiguel.aegis.detection.persistence;
 
 import dev.kayquemiguel.aegis.detection.application.ImportRunPort;
 import dev.kayquemiguel.aegis.ingestion.suricata.ImportReport;

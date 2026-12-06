@@ -302,6 +302,17 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void importRunRepositoryMustResideInPersistence() {
+        com.tngtech.archunit.lang.syntax.ArchRuleDefinition
+                .classes()
+                .that()
+                .haveSimpleName("ImportRunRepository")
+                .should()
+                .resideInAPackage("..detection.persistence..")
+                .check(classes);
+    }
+
+    @Test
     void adminUserServiceMustRemainInApplicationLayer() {
         com.tngtech.archunit.lang.syntax.ArchRuleDefinition
                 .classes()

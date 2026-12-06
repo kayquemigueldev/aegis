@@ -111,12 +111,13 @@ Contratos implementados:
 - `JdbcDurableAuthenticationPersistenceAdapter`
 
 Evidência local:
-373 testes aprovados em 57 suítes, incluindo
-20 regras ArchUnit. Auditoria de 77 arquivos Java,
+374 testes aprovados em 57 suítes, incluindo
+21 regras ArchUnit. Auditoria de 77 arquivos Java,
 zero violações configuradas e três observações.
 
-Limitações de localização de adaptadores, contratos
-entre módulos e dependências Spring ainda precisam
-de revisão. AEGIS-015 permanece relacionada.
+A realocação de `ImportRunRepository` para
+`detection.persistence` foi validada localmente.
+Contratos entre módulos e dependências Spring
+seguem sob revisão. AEGIS-015 permanece relacionada.
 
 Aceite formal da AEGIS-014: pendente.
