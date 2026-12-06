@@ -21,11 +21,14 @@ public class DetectionAlertController {
     private static final int MAX_PAGE_SIZE = 100;
 
     private final DetectionAlertQueryService queryService;
+    private final DetectionAlertAccessContextMapper accessContextMapper;
 
     public DetectionAlertController(
-            DetectionAlertQueryService queryService
+            DetectionAlertQueryService queryService,
+            DetectionAlertAccessContextMapper accessContextMapper
     ) {
         this.queryService = queryService;
+        this.accessContextMapper = accessContextMapper;
     }
 
     @GetMapping
@@ -62,7 +65,7 @@ public class DetectionAlertController {
                         validatedRule,
                         page,
                         size,
-                        authentication
+                        accessContextMapper.from(authentication)
                 )
         );
     }
@@ -74,7 +77,7 @@ public class DetectionAlertController {
     ) {
         return queryService.findById(
                         id,
-                        authentication
+                        accessContextMapper.from(authentication)
                 )
                 .map(DetectionAlertResponse::from)
                 .orElseThrow(() ->

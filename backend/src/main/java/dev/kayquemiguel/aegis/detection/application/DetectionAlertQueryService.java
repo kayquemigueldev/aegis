@@ -1,8 +1,6 @@
 
 package dev.kayquemiguel.aegis.detection.application;
 
-import dev.kayquemiguel.aegis.security.SensorAccessPolicy;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,14 +12,11 @@ import java.util.UUID;
 public class DetectionAlertQueryService {
 
     private final DetectionAlertReadPort repository;
-    private final SensorAccessPolicy accessPolicy;
 
     public DetectionAlertQueryService(
-            DetectionAlertReadPort repository,
-            SensorAccessPolicy accessPolicy
+            DetectionAlertReadPort repository
     ) {
         this.repository = repository;
-        this.accessPolicy = accessPolicy;
     }
 
     @Transactional(readOnly = true)
@@ -30,7 +25,7 @@ public class DetectionAlertQueryService {
             String ruleId,
             int page,
             int size,
-            Authentication authentication
+            DetectionAlertAccessContext accessContext
     ) {
         DetectionAlertPageRequest request =
                 new DetectionAlertPageRequest(page, size);
@@ -40,10 +35,12 @@ public class DetectionAlertQueryService {
         if (sensorId != null) {
             // Nao basta confiar no filtro fornecido
             // pelo cliente. Ele deve estar autorizado.
-            accessPolicy.requireRead(
-                    authentication,
-                    sensorId
-            );
+            if (accessContext == null
+                    || !accessContext.canRead(sensorId)) {
+                throw new DetectionAlertAccessDeniedException(
+                        "Sensor access denied"
+                );
+            }
 
             if (ruleId != null) {
                 result = repository.findBySensorIdAndRuleId(
@@ -58,7 +55,7 @@ public class DetectionAlertQueryService {
                 );
             }
 
-        } else if (accessPolicy.isAdmin(authentication)) {
+        } else if (accessContext != null && accessContext.admin()) {
             // Somente ADMIN pode consultar globalmente.
             if (ruleId != null) {
                 result = repository.findByRuleId(
@@ -72,16 +69,14 @@ public class DetectionAlertQueryService {
         } else {
             // Apenas analistas podem consultar os
             // sensores associados às suas permissões.
-            if (!accessPolicy.isAnalyst(authentication)) {
+            if (accessContext == null || !accessContext.analyst()) {
                 throw new DetectionAlertAccessDeniedException(
                         "Alert access denied"
                 );
             }
 
             Set<String> permitted =
-                    accessPolicy.permittedSensors(
-                            authentication
-                    );
+                    accessContext.permittedSensors();
 
             if (permitted.isEmpty()) {
                 result = DetectionAlertPage.empty(request);
@@ -106,14 +101,14 @@ public class DetectionAlertQueryService {
     @Transactional(readOnly = true)
     public Optional<DetectionAlertView> findById(
             UUID id,
-            Authentication authentication
+            DetectionAlertAccessContext accessContext
     ) {
         return repository.findById(id)
                 .filter(entity ->
-                        accessPolicy.canRead(
-                                authentication,
-                                entity.sensorId()
-                        )
+                        accessContext != null
+                                && accessContext.canRead(
+                                        entity.sensorId()
+                                )
                 );
     }
 }

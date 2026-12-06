@@ -130,6 +130,20 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void detectionApplicationMustNotDependOnSecurityFrameworkOrModule() {
+        noClasses()
+                .that()
+                .resideInAPackage("..detection.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.security..",
+                        "..security.."
+                )
+                .check(classes);
+    }
+
+    @Test
     void detectionApplicationMustNotDependOnAdapters() {
         noClasses()
                 .that()
