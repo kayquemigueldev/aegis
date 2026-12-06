@@ -97,3 +97,26 @@ auditoria de 73 arquivos Java de produção.
 A ADR 0004 permanece PROPOSTA.
 O vínculo aos requisitos não representa aceite.
 A issue AEGIS-014 permanece PARCIAL.
+
+## Revisão complementar — Pipeline Boundaries — 2026-12-05
+
+| Requisitos | Roadmap | Evidência complementar |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | `docs/architecture/aegis-014-pipeline-boundaries-2026-12-05.md` |
+
+Contratos implementados:
+- `DetectionAlertWritePort`
+- `ImportRunPort`
+- `DurableAuthenticationPersistencePort`
+- `JdbcDurableAuthenticationPersistenceAdapter`
+
+Evidência local:
+373 testes aprovados em 57 suítes, incluindo
+20 regras ArchUnit. Auditoria de 77 arquivos Java,
+zero violações configuradas e três observações.
+
+Limitações de localização de adaptadores, contratos
+entre módulos e dependências Spring ainda precisam
+de revisão. AEGIS-015 permanece relacionada.
+
+Aceite formal da AEGIS-014: pendente.

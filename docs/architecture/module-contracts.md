@@ -87,9 +87,17 @@ Responsabilidades:
 - Coordenar transações conforme o processamento.
 
 Limitações:
-- O pipeline depende de adaptadores concretos.
-- Não existe ainda um conjunto uniforme de portas
-  de aplicação para toda persistência.
+- `SuricataDetectionPipeline` utiliza
+  `DetectionAlertWritePort` e `ImportRunPort`.
+- `AuthenticationDetectionPipeline` utiliza
+  `DetectionAlertWritePort`.
+- `DurableAuthenticationProcessor` utiliza
+  `DurableAuthenticationPersistencePort`.
+- `ImportRunRepository` ainda reside no pacote
+  `detection.pipeline` apesar de utilizar JDBC.
+- O pipeline continua utilizando recursos Spring;
+  independência completa não foi demonstrada.
+- A revisão integral de contratos permanece pendente.
 
 ## 5. Persistence
 

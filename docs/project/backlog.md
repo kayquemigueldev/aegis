@@ -325,3 +325,21 @@ novo PR, do CI e da decisão formal de aceite.
 - ADR 0004 registrada como PROPOSTA.
 - Três observações arquiteturais mantidas.
 - Não encerrar a issue antes do aceite formal.
+
+## Revisão complementar — Pipeline Boundaries — 2026-12-05
+
+| ID | Estado | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — 373 testes locais aprovados; PR, CI e aceite pendentes | `docs/architecture/aegis-014-pipeline-boundaries-2026-12-05.md` |
+
+- Branch: `feature/aegis-014-pipeline-boundaries`.
+- Commits: `d51424a`, `dbfa2f8`, `402fa90`.
+- 20 regras ArchUnit aprovadas em 57 suítes.
+- Auditoria de 77 arquivos Java, zero violações
+  configuradas e três observações preservadas.
+- Portas para escrita de alertas, importações
+  e processamento durável implementadas.
+- Localização do repositório JDBC de importações
+  ainda sujeita a revisão.
+- ADR 0004 permanece PROPOSTA.
+- Issue #14 permanece aberta e PARCIAL.
