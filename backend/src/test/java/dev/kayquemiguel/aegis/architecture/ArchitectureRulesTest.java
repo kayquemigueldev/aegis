@@ -158,6 +158,20 @@ class ArchitectureRulesTest {
 
 
     @Test
+    void sensorAccessPolicyMustNotDependOnHttp() {
+        noClasses()
+                .that()
+                .haveSimpleName("SensorAccessPolicy")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.http..",
+                        "org.springframework.web.."
+                )
+                .check(classes);
+    }
+
+    @Test
     void securityApplicationMustNotDependOnHttpOrApi() {
         noClasses()
                 .that()

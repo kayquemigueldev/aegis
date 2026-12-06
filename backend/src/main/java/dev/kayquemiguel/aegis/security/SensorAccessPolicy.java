@@ -1,11 +1,9 @@
 
 package dev.kayquemiguel.aegis.security;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -74,8 +72,7 @@ public class SensorAccessPolicy {
             String sensorId
     ) {
         if (!canRead(authentication, sensorId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
+            throw new SensorAccessDeniedException(
                     "Sensor access denied"
             );
         }
