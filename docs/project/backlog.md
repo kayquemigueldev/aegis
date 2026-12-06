@@ -311,3 +311,17 @@ permanecem preservadas como histórico.
 
 Não encerrar AEGIS-014 antes da análise do
 novo PR, do CI e da decisão formal de aceite.
+
+## Revisão complementar — Detection Boundaries — 2026-12-05
+
+| ID | Estado | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — 370 testes locais aprovados; PR, CI e aceite pendentes | `docs/architecture/aegis-014-detection-boundaries-2026-12-05.md` |
+
+- Branch: `feature/aegis-014-detection-boundaries`.
+- HEAD: `be3d8f4`, base `00d1320`.
+- Cinco commits exclusivos e 23 arquivos alterados.
+- 17 regras ArchUnit e zero violações configuradas.
+- ADR 0004 registrada como PROPOSTA.
+- Três observações arquiteturais mantidas.
+- Não encerrar a issue antes do aceite formal.
