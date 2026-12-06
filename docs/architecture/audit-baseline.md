@@ -10,11 +10,11 @@ of those roadmap tasks.
 
 ## Inventory
 
-Total Java files: **74**
+Total Java files: **75**
 
 | Module | Java files |
 |---|---|
-| detection | 43 |
+| detection | 44 |
 | domain | 5 |
 | ingestion | 3 |
 | observability | 3 |
@@ -26,7 +26,7 @@ Total Java files: **74**
 | Source | Target | Import occurrences |
 |---|---|---|
 | detection | domain | 15 |
-| detection | ingestion | 6 |
+| detection | ingestion | 7 |
 | detection | security | 2 |
 | ingestion | domain | 4 |
 | observability | detection | 1 |

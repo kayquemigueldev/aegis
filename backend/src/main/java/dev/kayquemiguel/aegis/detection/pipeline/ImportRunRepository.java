@@ -1,6 +1,7 @@
 
 package dev.kayquemiguel.aegis.detection.pipeline;
 
+import dev.kayquemiguel.aegis.detection.application.ImportRunPort;
 import dev.kayquemiguel.aegis.ingestion.suricata.ImportReport;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -10,7 +11,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Repository
-public class ImportRunRepository {
+public class ImportRunRepository implements ImportRunPort {
 
     private final JdbcTemplate jdbc;
 
@@ -18,6 +19,7 @@ public class ImportRunRepository {
         this.jdbc = Objects.requireNonNull(jdbc);
     }
 
+    @Override
     public boolean claim(
             String sensorId,
             String fileSha256
@@ -39,6 +41,7 @@ public class ImportRunRepository {
         return inserted == 1;
     }
 
+    @Override
     public void complete(
             String sensorId,
             String fileSha256,
@@ -74,6 +77,7 @@ public class ImportRunRepository {
         }
     }
 
+    @Override
     public ImportReport previousReport(
             String sensorId,
             String fileSha256

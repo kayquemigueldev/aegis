@@ -268,6 +268,25 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void suricataPipelineMustNotDependOnImportRepository() {
+        noClasses()
+                .that()
+                .haveSimpleName("SuricataDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .haveSimpleName("ImportRunRepository")
+                .check(classes);
+
+        noClasses()
+                .that()
+                .haveSimpleName("SuricataDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("org.springframework.jdbc..")
+                .check(classes);
+    }
+
+    @Test
     void adminUserServiceMustRemainInApplicationLayer() {
         com.tngtech.archunit.lang.syntax.ArchRuleDefinition
                 .classes()
