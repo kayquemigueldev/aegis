@@ -77,3 +77,23 @@ Zero violações arquiteturais detectadas;
 três observações estruturais permanecem.
 
 Aceitação formal: pendente do novo PR e CI.
+
+## Revisão complementar — Detection Boundaries — 2026-12-05
+
+| Requisitos vinculados | Roadmap | Evidência complementar |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | `docs/architecture/aegis-014-detection-boundaries-2026-12-05.md` |
+
+Componentes revisados:
+- `detection.api`
+- `detection.application`
+- `detection.persistence`
+- `security.SensorAccessPolicy`
+- `observability.ApiExceptionHandler`
+
+Evidência local: 370 testes, 17 ArchUnit e
+auditoria de 73 arquivos Java de produção.
+
+A ADR 0004 permanece PROPOSTA.
+O vínculo aos requisitos não representa aceite.
+A issue AEGIS-014 permanece PARCIAL.

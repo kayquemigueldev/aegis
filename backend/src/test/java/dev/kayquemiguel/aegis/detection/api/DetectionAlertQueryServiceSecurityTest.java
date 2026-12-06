@@ -1,67 +1,149 @@
 package dev.kayquemiguel.aegis.detection.api;
 
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertAccessContext;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertAccessDeniedException;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertPage;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertPageRequest;
 import dev.kayquemiguel.aegis.detection.application.DetectionAlertQueryService;
-
 import dev.kayquemiguel.aegis.detection.application.DetectionAlertReadPort;
-import dev.kayquemiguel.aegis.security.SensorAccessPolicy;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertView;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
+import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyNoInteractions;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 class DetectionAlertQueryServiceSecurityTest {
 
     @Test
-    void sensorOnlyPrincipalCannotQueryAlertsInternally() {
+    void sensorOnlyContextCannotQueryAlertsInternally() {
         DetectionAlertReadPort readPort =
                 mock(DetectionAlertReadPort.class);
 
-        DetectionAlertQueryService service =
-                new DetectionAlertQueryService(
-                        readPort,
-                        new SensorAccessPolicy()
-                );
+        var service = new DetectionAlertQueryService(readPort);
 
-        Authentication authentication =
-                new UsernamePasswordAuthenticationToken(
-                        "sensor-only",
-                        "unused",
-                        List.of(
-                                new SimpleGrantedAuthority(
-                                        "ROLE_SENSOR"
-                                ),
-                                new SimpleGrantedAuthority(
-                                        "SENSOR:sensor-allowed"
-                                )
-                        )
-                );
+        var context = new DetectionAlertAccessContext(
+                false,
+                false,
+                Set.of("sensor-allowed")
+        );
 
-        ResponseStatusException exception =
-                assertThrows(
-                        ResponseStatusException.class,
-                        () -> service.search(
-                                null,
-                                null,
-                                0,
-                                20,
-                                authentication
-                        )
-                );
+        var exception = assertThrows(
+                DetectionAlertAccessDeniedException.class,
+                () -> service.search(
+                        null, null, 0, 20, context
+                )
+        );
 
         assertEquals(
-                HttpStatus.FORBIDDEN,
-                exception.getStatusCode()
+                "Alert access denied",
+                exception.getMessage()
         );
 
         verifyNoInteractions(readPort);
+    }
+
+    @Test
+    void shouldDenyMissingAccessContext() {
+        DetectionAlertReadPort readPort =
+                mock(DetectionAlertReadPort.class);
+
+        var service = new DetectionAlertQueryService(readPort);
+
+        assertThrows(
+                DetectionAlertAccessDeniedException.class,
+                () -> service.search(
+                        null, null, 0, 20, null
+                )
+        );
+
+        verifyNoInteractions(readPort);
+    }
+
+    @Test
+    void shouldDenyUnauthorizedExplicitSensor() {
+        DetectionAlertReadPort readPort =
+                mock(DetectionAlertReadPort.class);
+
+        var service = new DetectionAlertQueryService(readPort);
+
+        var context = new DetectionAlertAccessContext(
+                false,
+                true,
+                Set.of("sensor-allowed")
+        );
+
+        var exception = assertThrows(
+                DetectionAlertAccessDeniedException.class,
+                () -> service.search(
+                        "sensor-denied",
+                        null,
+                        0,
+                        20,
+                        context
+                )
+        );
+
+        assertEquals(
+                "Sensor access denied",
+                exception.getMessage()
+        );
+
+        verifyNoInteractions(readPort);
+    }
+
+    @Test
+    void shouldReturnEmptyPageWithoutSensorPermissions() {
+        DetectionAlertReadPort readPort =
+                mock(DetectionAlertReadPort.class);
+
+        var service = new DetectionAlertQueryService(readPort);
+
+        var context = new DetectionAlertAccessContext(
+                false,
+                true,
+                Set.of()
+        );
+
+        var page = service.search(
+                null, null, 0, 20, context
+        );
+
+        assertTrue(page.content().isEmpty());
+        assertEquals(0, page.totalElements());
+        assertEquals(0, page.totalPages());
+        assertTrue(page.last());
+
+        verifyNoInteractions(readPort);
+    }
+
+    @Test
+    void shouldAllowAdministratorGlobalQuery() {
+        DetectionAlertReadPort readPort =
+                mock(DetectionAlertReadPort.class);
+
+        var service = new DetectionAlertQueryService(readPort);
+
+        var context = new DetectionAlertAccessContext(
+                true,
+                false,
+                Set.of()
+        );
+
+        var request = new DetectionAlertPageRequest(0, 20);
+
+        DetectionAlertPage<DetectionAlertView> expected =
+                DetectionAlertPage.empty(request);
+
+        when(readPort.findAll(request)).thenReturn(expected);
+
+        var result = service.search(
+                null, null, 0, 20, context
+        );
+
+        assertSame(expected, result);
+        verify(readPort).findAll(request);
+        verifyNoMoreInteractions(readPort);
     }
 }

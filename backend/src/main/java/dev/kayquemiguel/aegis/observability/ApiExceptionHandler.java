@@ -1,5 +1,7 @@
 package dev.kayquemiguel.aegis.observability;
 
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertAccessDeniedException;
+import dev.kayquemiguel.aegis.security.SensorAccessDeniedException;
 import dev.kayquemiguel.aegis.security.application.AdminUserException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -13,6 +15,34 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+
+    @ExceptionHandler(DetectionAlertAccessDeniedException.class)
+    public ResponseEntity<ApiErrorResponse> detectionAlertAccessDenied(
+            DetectionAlertAccessDeniedException exception,
+            HttpServletRequest request
+    ) {
+        return statusException(
+                new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        exception.getMessage()
+                ),
+                request
+        );
+    }
+
+    @ExceptionHandler(SensorAccessDeniedException.class)
+    public ResponseEntity<ApiErrorResponse> sensorAccessDenied(
+            SensorAccessDeniedException exception,
+            HttpServletRequest request
+    ) {
+        return statusException(
+                new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        exception.getMessage()
+                ),
+                request
+        );
+    }
 
     @ExceptionHandler(AdminUserException.class)
     public ResponseEntity<ApiErrorResponse> adminUserException(

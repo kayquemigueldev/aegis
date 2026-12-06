@@ -1,7 +1,5 @@
 package dev.kayquemiguel.aegis.detection.application;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -15,35 +13,35 @@ import java.util.UUID;
  */
 public interface DetectionAlertReadPort {
 
-    Page<DetectionAlertView> findAll(
-            Pageable pageable
+    DetectionAlertPage<DetectionAlertView> findAll(
+            DetectionAlertPageRequest request
     );
 
-    Page<DetectionAlertView> findBySensorId(
+    DetectionAlertPage<DetectionAlertView> findBySensorId(
             String sensorId,
-            Pageable pageable
+            DetectionAlertPageRequest request
     );
 
-    Page<DetectionAlertView> findByRuleId(
+    DetectionAlertPage<DetectionAlertView> findByRuleId(
             String ruleId,
-            Pageable pageable
+            DetectionAlertPageRequest request
     );
 
-    Page<DetectionAlertView> findBySensorIdAndRuleId(
+    DetectionAlertPage<DetectionAlertView> findBySensorIdAndRuleId(
             String sensorId,
             String ruleId,
-            Pageable pageable
+            DetectionAlertPageRequest request
     );
 
-    Page<DetectionAlertView> findBySensorIdIn(
+    DetectionAlertPage<DetectionAlertView> findBySensorIdIn(
             Collection<String> sensorIds,
-            Pageable pageable
+            DetectionAlertPageRequest request
     );
 
-    Page<DetectionAlertView> findBySensorIdInAndRuleId(
+    DetectionAlertPage<DetectionAlertView> findBySensorIdInAndRuleId(
             Collection<String> sensorIds,
             String ruleId,
-            Pageable pageable
+            DetectionAlertPageRequest request
     );
 
     Optional<DetectionAlertView> findById(

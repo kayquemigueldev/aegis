@@ -1,7 +1,8 @@
 
 package dev.kayquemiguel.aegis.detection.api;
 
-import org.springframework.data.domain.Page;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertPage;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertView;
 
 import java.util.List;
 
@@ -18,15 +19,17 @@ public record DetectionAlertPageResponse(
     }
 
     public static DetectionAlertPageResponse from(
-            Page<DetectionAlertResponse> result
+            DetectionAlertPage<DetectionAlertView> result
     ) {
         return new DetectionAlertPageResponse(
-                result.getContent(),
-                result.getNumber(),
-                result.getSize(),
-                result.getTotalElements(),
-                result.getTotalPages(),
-                result.isLast()
+                result.content().stream()
+                        .map(DetectionAlertResponse::from)
+                        .toList(),
+                result.page(),
+                result.size(),
+                result.totalElements(),
+                result.totalPages(),
+                result.last()
         );
     }
 }

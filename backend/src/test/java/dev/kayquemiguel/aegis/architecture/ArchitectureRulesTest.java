@@ -105,6 +105,45 @@ class ArchitectureRulesTest {
 
 
     @Test
+    void detectionApplicationMustNotDependOnHttp() {
+        noClasses()
+                .that()
+                .resideInAPackage("..detection.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.http..",
+                        "org.springframework.web.."
+                )
+                .check(classes);
+    }
+
+    @Test
+    void detectionApplicationMustNotDependOnSpringData() {
+        noClasses()
+                .that()
+                .resideInAPackage("..detection.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("org.springframework.data..")
+                .check(classes);
+    }
+
+    @Test
+    void detectionApplicationMustNotDependOnSecurityFrameworkOrModule() {
+        noClasses()
+                .that()
+                .resideInAPackage("..detection.application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.security..",
+                        "..security.."
+                )
+                .check(classes);
+    }
+
+    @Test
     void detectionApplicationMustNotDependOnAdapters() {
         noClasses()
                 .that()
@@ -131,6 +170,20 @@ class ArchitectureRulesTest {
                 .check(classes);
     }
 
+
+    @Test
+    void sensorAccessPolicyMustNotDependOnHttp() {
+        noClasses()
+                .that()
+                .haveSimpleName("SensorAccessPolicy")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "org.springframework.http..",
+                        "org.springframework.web.."
+                )
+                .check(classes);
+    }
 
     @Test
     void securityApplicationMustNotDependOnHttpOrApi() {
