@@ -1,12 +1,10 @@
 package dev.kayquemiguel.aegis.detection.pipeline;
 
 import dev.kayquemiguel.aegis.detection.BruteForceDetector;
-import dev.kayquemiguel.aegis.detection.persistence.AuthenticationAlertCommitService;
-import dev.kayquemiguel.aegis.detection.persistence.AuthenticationEventInbox;
+import dev.kayquemiguel.aegis.detection.application.DurableAuthenticationPersistencePort;
 import dev.kayquemiguel.aegis.domain.event.AuthenticationEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,21 +27,12 @@ public class DurableAuthenticationProcessor {
     private static final int PAGE_SIZE = 500;
     private static final int RECOVERY_BATCH_SIZE = 500;
 
-    // Constant, application-wide PostgreSQL advisory lock.
-    private static final long PROCESSING_LOCK = 4101003L;
-
-    private final AuthenticationEventInbox inbox;
-    private final AuthenticationAlertCommitService commits;
-    private final JdbcTemplate jdbc;
+    private final DurableAuthenticationPersistencePort persistence;
 
     public DurableAuthenticationProcessor(
-            AuthenticationEventInbox inbox,
-            AuthenticationAlertCommitService commits,
-            JdbcTemplate jdbc
+            DurableAuthenticationPersistencePort persistence
     ) {
-        this.inbox = Objects.requireNonNull(inbox);
-        this.commits = Objects.requireNonNull(commits);
-        this.jdbc = Objects.requireNonNull(jdbc);
+        this.persistence = Objects.requireNonNull(persistence);
     }
 
     @Transactional(timeout = 120)
@@ -51,58 +40,27 @@ public class DurableAuthenticationProcessor {
         Objects.requireNonNull(incoming, "event required");
 
         // Transaction-scoped across application instances.
-        acquireProcessingLock();
+        persistence.acquireProcessingLock();
 
         // Duplicates are validated against their original payload.
-        inbox.record(incoming);
+        persistence.record(incoming);
 
-        replayAndAcknowledge(earliestPending(), Integer.MAX_VALUE);
+        replayAndAcknowledge(persistence.earliestPending(), Integer.MAX_VALUE);
 
-        List<UUID> ids = jdbc.query(
-                """
-                SELECT alert_id
-                FROM auth_event_inbox
-                WHERE sensor_id = ?
-                  AND event_id = ?
-                  AND processed = TRUE
-                  AND alert_id IS NOT NULL
-                """,
-                (rs, rowNum) ->
-                        rs.getObject("alert_id", UUID.class),
+        return persistence.findProcessedAlertId(
                 incoming.sensorId(),
                 incoming.id()
         );
-
-        return ids.stream().findFirst();
     }
 
     @Transactional(timeout = 120)
     public int recoverPending() {
-        acquireProcessingLock();
+        persistence.acquireProcessingLock();
 
         return replayAndAcknowledge(
-                earliestPending(),
+                persistence.earliestPending(),
                 RECOVERY_BATCH_SIZE
         );
-    }
-
-    private void acquireProcessingLock() {
-        jdbc.queryForObject(
-                "SELECT pg_advisory_xact_lock(?)",
-                Object.class,
-                PROCESSING_LOCK
-        );
-    }
-
-    private Instant earliestPending() {
-        java.sql.Timestamp timestamp = jdbc.queryForObject(
-                "SELECT MIN(ingested_at) "
-                + "FROM auth_event_inbox "
-                + "WHERE processed = FALSE",
-                java.sql.Timestamp.class
-        );
-
-        return timestamp == null ? null : timestamp.toInstant();
     }
 
     private int replayAndAcknowledge(
@@ -130,8 +88,8 @@ public class DurableAuthenticationProcessor {
         UUID cursorEvent = null;
 
         while (true) {
-            List<AuthenticationEventInbox.ReplayEntry> page =
-                    inbox.findReplayEntriesSince(
+            List<DurableAuthenticationPersistencePort.ReplayEntry> page =
+                    persistence.findReplayEntriesSince(
                             lowerBound,
                             cursorTime,
                             cursorSensor,
@@ -152,12 +110,12 @@ public class DurableAuthenticationProcessor {
 
                 if (!entry.processed()) {
                     if (detection.isPresent()) {
-                        commits.persistAndAcknowledge(
+                        persistence.persistAndAcknowledge(
                                 event,
                                 detection.orElseThrow()
                         );
                     } else {
-                        commits.acknowledgeWithoutAlert(event);
+                        persistence.acknowledgeWithoutAlert(event);
                     }
 
                     eventsAcknowledged++;

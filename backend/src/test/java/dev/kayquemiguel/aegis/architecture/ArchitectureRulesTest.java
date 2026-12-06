@@ -249,6 +249,70 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void alertPipelinesMustNotDependOnPersistenceAdapters() {
+        noClasses()
+                .that()
+                .haveSimpleName("SuricataDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..detection.persistence..")
+                .check(classes);
+
+        noClasses()
+                .that()
+                .haveSimpleName("AuthenticationDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..detection.persistence..")
+                .check(classes);
+    }
+
+    @Test
+    void suricataPipelineMustNotDependOnImportRepository() {
+        noClasses()
+                .that()
+                .haveSimpleName("SuricataDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .haveSimpleName("ImportRunRepository")
+                .check(classes);
+
+        noClasses()
+                .that()
+                .haveSimpleName("SuricataDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("org.springframework.jdbc..")
+                .check(classes);
+    }
+
+    @Test
+    void durableAuthenticationProcessorMustNotDependOnInfrastructure() {
+        noClasses()
+                .that()
+                .haveSimpleName("DurableAuthenticationProcessor")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "..detection.persistence..",
+                        "org.springframework.jdbc..",
+                        "java.sql.."
+                )
+                .check(classes);
+    }
+
+    @Test
+    void importRunRepositoryMustResideInPersistence() {
+        com.tngtech.archunit.lang.syntax.ArchRuleDefinition
+                .classes()
+                .that()
+                .haveSimpleName("ImportRunRepository")
+                .should()
+                .resideInAPackage("..detection.persistence..")
+                .check(classes);
+    }
+
+    @Test
     void adminUserServiceMustRemainInApplicationLayer() {
         com.tngtech.archunit.lang.syntax.ArchRuleDefinition
                 .classes()

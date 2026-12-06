@@ -195,3 +195,28 @@ A criação desta ADR não encerra a AEGIS-014.
 - `docs/architecture/adr/0001-modular-monolith.md`
 - `docs/architecture/sprint-059-aegis-014-review.md`
 - `docs/architecture/aegis-014-security-boundaries-2026-12-01.md`
+
+## 9. Evidência complementar — Pipeline Boundaries
+
+Em 2026-12-05, uma nova revisão local apresentou:
+
+- Três commits: `d51424a`, `dbfa2f8`, `402fa90`.
+- 374 testes aprovados em 57 suítes.
+- 21 regras ArchUnit aprovadas.
+- 77 arquivos Java auditados.
+- Zero violações das regras configuradas.
+- Três observações estruturais preservadas.
+
+A introdução de portas de persistência reduz
+acoplamentos diretos dos pipelines.
+
+Na validação complementar, `ImportRunRepository`
+foi realocado para `detection.persistence`, sem
+modificações na lógica JDBC. As transações da
+orquestração continuam utilizando Spring.
+
+A ADR permanece PROPOSTA e a AEGIS-014 permanece
+PARCIAL até revisão do PR e decisão formal de aceite.
+
+Relatório:
+`docs/architecture/aegis-014-pipeline-boundaries-2026-12-05.md`.

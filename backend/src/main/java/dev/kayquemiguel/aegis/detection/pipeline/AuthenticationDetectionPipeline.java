@@ -2,7 +2,7 @@ package dev.kayquemiguel.aegis.detection.pipeline;
 
 import dev.kayquemiguel.aegis.detection.AuthenticationDetectionAlert;
 import dev.kayquemiguel.aegis.detection.BruteForceDetector;
-import dev.kayquemiguel.aegis.detection.persistence.DetectionAlertService;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertWritePort;
 import dev.kayquemiguel.aegis.domain.event.AuthenticationEvent;
 import org.springframework.stereotype.Service;
 
@@ -27,10 +27,10 @@ public class AuthenticationDetectionPipeline {
     private final Map<PendingKey, AuthenticationDetectionAlert>
             pendingAlerts = new LinkedHashMap<>();
 
-    private final DetectionAlertService alertService;
+    private final DetectionAlertWritePort alertService;
 
     public AuthenticationDetectionPipeline(
-            DetectionAlertService alertService
+            DetectionAlertWritePort alertService
     ) {
         this.alertService = Objects.requireNonNull(
                 alertService,

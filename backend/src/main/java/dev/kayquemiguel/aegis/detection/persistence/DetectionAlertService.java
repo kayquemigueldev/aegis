@@ -3,6 +3,7 @@ package dev.kayquemiguel.aegis.detection.persistence;
 
 import dev.kayquemiguel.aegis.detection.DetectionAlert;
 import dev.kayquemiguel.aegis.detection.AuthenticationDetectionAlert;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertWritePort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,7 +12,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Service
-public class DetectionAlertService {
+public class DetectionAlertService implements DetectionAlertWritePort {
 
     private final DetectionAlertRepository repository;
 
@@ -21,6 +22,7 @@ public class DetectionAlertService {
         this.repository = repository;
     }
 
+    @Override
     @Transactional
     public UUID save(DetectionAlert alert) {
         Objects.requireNonNull(alert, "alert is required");
@@ -31,6 +33,7 @@ public class DetectionAlertService {
         return repository.save(entity).getId();
     }
 
+    @Override
     @Transactional
     public UUID saveAuthentication(AuthenticationDetectionAlert alert) {
         Objects.requireNonNull(alert, "alert is required");
