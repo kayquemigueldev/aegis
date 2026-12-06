@@ -287,6 +287,21 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void durableAuthenticationProcessorMustNotDependOnInfrastructure() {
+        noClasses()
+                .that()
+                .haveSimpleName("DurableAuthenticationProcessor")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(
+                        "..detection.persistence..",
+                        "org.springframework.jdbc..",
+                        "java.sql.."
+                )
+                .check(classes);
+    }
+
+    @Test
     void adminUserServiceMustRemainInApplicationLayer() {
         com.tngtech.archunit.lang.syntax.ArchRuleDefinition
                 .classes()
