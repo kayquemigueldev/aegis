@@ -3,7 +3,7 @@ package dev.kayquemiguel.aegis.detection.pipeline;
 
 import dev.kayquemiguel.aegis.detection.DetectionEngine;
 import dev.kayquemiguel.aegis.detection.DetectionEngineFactory;
-import dev.kayquemiguel.aegis.detection.persistence.DetectionAlertService;
+import dev.kayquemiguel.aegis.detection.application.DetectionAlertWritePort;
 import dev.kayquemiguel.aegis.ingestion.suricata.ImportReport;
 import dev.kayquemiguel.aegis.ingestion.suricata.SuricataFlowParser;
 import dev.kayquemiguel.aegis.ingestion.suricata.SuricataJsonlImporter;
@@ -19,12 +19,12 @@ import java.util.concurrent.atomic.AtomicLong;
 @Service
 public class SuricataDetectionPipeline {
 
-    private final DetectionAlertService alertService;
+    private final DetectionAlertWritePort alertService;
     private final ImportRunRepository importRuns;
     private final DetectionEngineFactory engineFactory;
 
     public SuricataDetectionPipeline(
-            DetectionAlertService alertService,
+            DetectionAlertWritePort alertService,
             ImportRunRepository importRuns,
             DetectionEngineFactory engineFactory
     ) {

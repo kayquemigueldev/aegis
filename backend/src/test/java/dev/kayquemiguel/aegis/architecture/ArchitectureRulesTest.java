@@ -249,6 +249,25 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void alertPipelinesMustNotDependOnPersistenceAdapters() {
+        noClasses()
+                .that()
+                .haveSimpleName("SuricataDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..detection.persistence..")
+                .check(classes);
+
+        noClasses()
+                .that()
+                .haveSimpleName("AuthenticationDetectionPipeline")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("..detection.persistence..")
+                .check(classes);
+    }
+
+    @Test
     void adminUserServiceMustRemainInApplicationLayer() {
         com.tngtech.archunit.lang.syntax.ArchRuleDefinition
                 .classes()
