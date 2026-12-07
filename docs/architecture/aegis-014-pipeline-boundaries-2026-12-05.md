@@ -3,7 +3,7 @@
 Data da validação local: 2026-12-05.
 Issue: https://github.com/kayquemigueldev/aegis/issues/14
 
-Estado: PARCIAL — aguardando PR, CI e aceite formal.
+Estado: PARCIAL — PR #48 integrado; aceite arquitetural formal pendente.
 
 Branch: `feature/aegis-014-pipeline-boundaries`.
 Base: `e470336`.
@@ -113,3 +113,37 @@ Não encerrar automaticamente a AEGIS-014.
 - `docs/architecture/audit-baseline.md`
 - `docs/project/backlog.md`
 - `docs/requirements/traceability.md`
+
+## 7. Integração do PR #48 — 2026-12-05
+
+PR: https://github.com/kayquemigueldev/aegis/pull/48
+
+- Estado: MERGED na `main`.
+- Merge commit: `febc7193431d04240d62fcda29f845fcbfc645c9`.
+- HEAD da feature: `baa11125e8f847a7498bab54642bcc51def01752`.
+- Cinco commits integrados e 16 arquivos alterados.
+- Backend CI do PR: SUCCESS.
+- OSV-Scanner PR Scan: SUCCESS.
+- Resultado de code scanning exibido como NEUTRAL.
+- Sem conflitos com a branch de destino.
+- `main` local sincronizada após a integração.
+
+Evidências locais anteriores:
+374 testes em 57 suítes, incluindo 21 regras ArchUnit,
+zero falhas, erros ou ignorados. Auditoria de 77
+arquivos Java, sem violações configuradas e com
+três observações estruturais preservadas.
+
+Os registros de CI e PR pendentes nas seções anteriores
+correspondem ao momento anterior à integração.
+
+Limitações ainda abertas:
+- Contrato `ImportRunPort` associado a `ImportReport`
+  do módulo de ingestão.
+- Uso de componentes Spring na orquestração.
+- Cobertura arquitetural limitada às regras existentes.
+- Três observações estruturais preservadas.
+- ADR 0004 ainda PROPOSTA.
+
+A integração do PR não constitui aceite integral
+da AEGIS-014. A issue #14 permanece aberta e PARCIAL.

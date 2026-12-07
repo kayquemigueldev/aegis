@@ -121,3 +121,24 @@ Contratos entre módulos e dependências Spring
 seguem sob revisão. AEGIS-015 permanece relacionada.
 
 Aceite formal da AEGIS-014: pendente.
+
+## Resultado da integração PR #48
+
+Data: 2026-12-05.
+
+| Requisitos | Roadmap | Evidência |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | PR #48 integrado; merge `febc719` |
+
+- PR: https://github.com/kayquemigueldev/aegis/pull/48
+- Backend CI e OSV-Scanner PR Scan: SUCCESS.
+- 374 testes locais e 21 regras ArchUnit aprovados.
+- `DetectionAlertWritePort`, `ImportRunPort` e
+  `DurableAuthenticationPersistencePort` integradas.
+- `ImportRunRepository` realocado para persistência.
+- ADR 0004 continua PROPOSTA.
+- AEGIS-015 continua relacionada aos contratos
+  entre módulos.
+
+Estado AEGIS-014: PARCIAL.
+Decisão de aceite formal: pendente.

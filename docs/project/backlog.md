@@ -343,3 +343,26 @@ novo PR, do CI e da decisão formal de aceite.
   `detection.persistence`, validado localmente.
 - ADR 0004 permanece PROPOSTA.
 - Issue #14 permanece aberta e PARCIAL.
+
+## Integração PR #48 — AEGIS-014
+
+Data: 2026-12-05.
+
+| ID | Estado | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — PR #48 integrado, CI aprovado; aceite formal pendente | `docs/architecture/aegis-014-pipeline-boundaries-2026-12-05.md` |
+
+- PR: https://github.com/kayquemigueldev/aegis/pull/48
+- Merge commit: `febc719`.
+- Cinco commits da feature integrados à `main`.
+- Backend CI: SUCCESS.
+- OSV-Scanner PR Scan: SUCCESS.
+- Validação local: 374 testes e 21 ArchUnit.
+- Auditoria: 77 arquivos Java, zero violações
+  configuradas, três observações preservadas.
+- ADR 0004 permanece PROPOSTA.
+- Issue #14 permanece aberta.
+
+O histórico anterior descreve estados anteriores
+à integração. Não encerrar a tarefa sem aceite
+formal das limitações remanescentes.
