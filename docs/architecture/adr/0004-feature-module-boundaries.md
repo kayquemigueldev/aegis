@@ -220,3 +220,25 @@ PARCIAL até revisão do PR e decisão formal de aceite.
 
 Relatório:
 `docs/architecture/aegis-014-pipeline-boundaries-2026-12-05.md`.
+
+## 10. Resultado do PR #48
+
+Em 2026-12-05, o PR #48 foi integrado à `main`
+pelo merge commit `febc719`.
+
+Backend CI e OSV-Scanner PR Scan concluíram
+com sucesso. A evidência local registrou
+374 testes, 21 regras ArchUnit e auditoria
+de 77 arquivos Java sem violações configuradas.
+
+A integração confirma a entrega dos contratos
+de persistência implementados, mas não comprova
+isolamento absoluto entre todos os módulos.
+
+As três observações estruturais permanecem.
+O uso de Spring na orquestração e a dependência
+intermodular de `ImportReport` ainda requerem revisão.
+
+Status da ADR: PROPOSTA.
+Status da AEGIS-014: PARCIAL.
+Aceite arquitetural integral: pendente.
