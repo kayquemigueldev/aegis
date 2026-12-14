@@ -249,6 +249,17 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void securityAuditServiceMustNotDependOnSpringSecurity() {
+        noClasses()
+                .that()
+                .haveSimpleName("SecurityAuditService")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("org.springframework.security..")
+                .check(classes);
+    }
+
+    @Test
     void alertPipelinesMustNotDependOnPersistenceAdapters() {
         noClasses()
                 .that()
