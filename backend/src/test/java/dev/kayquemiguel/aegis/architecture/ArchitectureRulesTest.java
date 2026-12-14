@@ -249,6 +249,30 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void adminUserServiceMustNotDependOnSpringTransactions() {
+        noClasses()
+                .that()
+                .haveSimpleName("AdminUserService")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage(
+                        "org.springframework.transaction.."
+                )
+                .check(classes);
+    }
+
+    @Test
+    void adminTransactionPortMustNotDependOnSpring() {
+        noClasses()
+                .that()
+                .haveSimpleName("AdminTransactionPort")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage("org.springframework..")
+                .check(classes);
+    }
+
+    @Test
     void adminUserServiceMustNotDependOnSpringSecurity() {
         noClasses()
                 .that()

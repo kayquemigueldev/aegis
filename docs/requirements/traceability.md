@@ -222,3 +222,35 @@ ADR 0004: PROPOSTA.
 AEGIS-014: PARCIAL.
 AEGIS-015: revisão de contratos relacionada.
 CI remoto e aceite formal: pendentes.
+
+## Revisão complementar — Admin Transaction Boundary
+
+Data: 2026-12-14.
+
+| Requisitos | Roadmap | Evidência |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | `docs/architecture/aegis-014-admin-transaction-boundary-2026-12-14.md` |
+
+Componentes revisados:
+- `AdminTransactionPort`.
+- `SpringAdminTransactionAdapter`.
+- `AdminUserService`.
+- `SpringAdminTransactionAdapterTest`.
+- `ArchitectureRulesTest`.
+
+Evidência local:
+- Commit `15f7d3b`.
+- 390 testes em 60 suítes.
+- 25 regras ArchUnit aprovadas.
+- 83 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+
+Quatro operações administrativas REQUIRED
+e uma consulta readOnly implementadas.
+Testes de rollback aprovados.
+
+ADR 0004: PROPOSTA.
+AEGIS-014: PARCIAL.
+AEGIS-015: revisão de contratos relacionada.
+CI remoto e aceite formal: pendentes.

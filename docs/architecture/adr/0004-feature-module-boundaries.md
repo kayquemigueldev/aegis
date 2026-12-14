@@ -342,3 +342,42 @@ Aceite formal: pendente.
 
 Relatório:
 `docs/architecture/aegis-014-admin-password-hash-boundary-2026-12-14.md`.
+
+## 14. Evidência local — Admin Transaction Boundary
+
+Data: 2026-12-14.
+
+Commit `15f7d3b` na branch
+`feature/aegis-014-admin-transaction-boundary`.
+
+A dependência direta de `AdminUserService`
+em Spring Transaction foi substituída por
+`AdminTransactionPort`.
+
+A implementação com `TransactionTemplate`
+fica em `SpringAdminTransactionAdapter`.
+
+Quatro operações administrativas usam REQUIRED.
+A consulta de usuários usa readOnly.
+As chamadas de auditoria permanecem
+dentro das operações transacionais.
+
+Validação local:
+- 390 testes aprovados em 60 suítes.
+- 25 regras ArchUnit aprovadas.
+- 83 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+- Testes de rollback aprovados.
+
+`AdminUserService` ainda usa `@Service`.
+Outras dependências Spring permanecem.
+A revisão de contratos intermodulares
+continua relacionada à AEGIS-015.
+
+Status da ADR: PROPOSTA.
+Status da AEGIS-014: PARCIAL.
+CI remoto e aceite formal: pendentes.
+
+Relatório:
+`docs/architecture/aegis-014-admin-transaction-boundary-2026-12-14.md`.
