@@ -438,3 +438,27 @@ decisão explícita de aceite arquitetural.
 
 CI remoto e aceite formal ainda pendentes.
 Não encerrar a issue #14 automaticamente.
+
+## Revisão complementar — Admin Transaction Boundary — 2026-12-14
+
+| ID | Estado | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — validação local aprovada; PR, CI e aceite pendentes | `docs/architecture/aegis-014-admin-transaction-boundary-2026-12-14.md` |
+
+- Branch: `feature/aegis-014-admin-transaction-boundary`.
+- Commit: `15f7d3b`.
+- Criadas `AdminTransactionPort` e
+  `SpringAdminTransactionAdapter`.
+- `AdminUserService` usa a porta transacional.
+- Quatro operações REQUIRED e uma readOnly.
+- Auditoria administrativa preservada.
+- 390 testes aprovados em 60 suítes.
+- 25 regras ArchUnit aprovadas.
+- Auditoria de 83 arquivos Java.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+- ADR 0004 permanece PROPOSTA.
+- AEGIS-015 permanece relacionada.
+
+PR, CI remoto e aceite formal pendentes.
+Não encerrar automaticamente a issue #14.
