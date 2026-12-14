@@ -242,3 +242,36 @@ intermodular de `ImportReport` ainda requerem revisão.
 Status da ADR: PROPOSTA.
 Status da AEGIS-014: PARCIAL.
 Aceite arquitetural integral: pendente.
+
+## 11. Evidência local — Audit Actor Boundary
+
+Data: 2026-12-14.
+
+Commit `a989579` na branch
+`feature/aegis-014-audit-actor-boundary`.
+
+A aplicação passa a utilizar a porta
+`SecurityAuditActorPort`. A consulta ao contexto
+do Spring Security fica no adaptador
+`SpringSecurityAuditActorAdapter`.
+
+Validação local:
+- 380 testes aprovados em 58 suítes.
+- 22 regras ArchUnit aprovadas.
+- 79 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+
+O `AdminUserService` ainda utiliza `PasswordEncoder`.
+A orquestração de outros componentes continua
+utilizando Spring. Os contratos entre módulos
+permanecem sob revisão, também na AEGIS-015.
+
+CI remoto, revisão do PR e aceite formal
+desta mudança ainda estão pendentes.
+
+Status da ADR: PROPOSTA.
+Status da AEGIS-014: PARCIAL.
+
+Relatório:
+`docs/architecture/aegis-014-audit-actor-boundary-2026-12-14.md`.
