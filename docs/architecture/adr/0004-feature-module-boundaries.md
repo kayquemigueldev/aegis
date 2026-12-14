@@ -275,3 +275,32 @@ Status da AEGIS-014: PARCIAL.
 
 Relatório:
 `docs/architecture/aegis-014-audit-actor-boundary-2026-12-14.md`.
+
+## 12. Integração do PR #51
+
+Data: 2026-12-14.
+
+PR #51 integrado na `main` pelo merge commit
+`bd9d5ff2c211390fea9bfcc2d58f53c8934cce6c`.
+
+Os commits `a989579` e `ee26c47` foram integrados.
+
+Backend CI e OSV-Scanner PR Scan: SUCCESS.
+
+Validação local anterior:
+- 380 testes em 58 suítes.
+- 22 regras ArchUnit aprovadas.
+- 79 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+
+A integração confirma a entrega da porta
+`SecurityAuditActorPort` e do adaptador
+`SpringSecurityAuditActorAdapter`.
+
+Dependências Spring remanescentes e contratos
+intermodulares seguem sob revisão.
+
+Status da ADR: PROPOSTA.
+Status da AEGIS-014: PARCIAL.
+Aceite formal: pendente.

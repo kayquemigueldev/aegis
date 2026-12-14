@@ -170,3 +170,25 @@ ADR 0004: PROPOSTA.
 AEGIS-014: PARCIAL.
 AEGIS-015: revisão de contratos relacionada.
 CI remoto e aceite formal: pendentes.
+
+## Resultado da integração PR #51
+
+Data: 2026-12-14.
+
+| Requisitos | Roadmap | Evidência |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | PR #51 integrado; merge `bd9d5ff` |
+
+- PR: https://github.com/kayquemigueldev/aegis/pull/51
+- `SecurityAuditActorPort` integrada.
+- `SpringSecurityAuditActorAdapter` integrado.
+- Backend CI e OSV-Scanner: SUCCESS.
+- 380 testes locais e 22 regras ArchUnit.
+- Auditoria de 79 arquivos Java.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+- ADR 0004 continua PROPOSTA.
+- AEGIS-015 mantém revisão de contratos.
+
+AEGIS-014: PARCIAL.
+Aceite arquitetural integral: pendente.

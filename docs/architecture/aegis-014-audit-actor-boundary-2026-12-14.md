@@ -103,3 +103,44 @@ do esquema PostgreSQL ou da lógica de transações.
 A existência dos testes e do commit não constitui
 aceite arquitetural integral. Não encerrar a issue
 #14 automaticamente.
+
+## 7. Integração do PR #51 — 2026-12-14
+
+PR: https://github.com/kayquemigueldev/aegis/pull/51
+
+- Estado: MERGED na `main`.
+- Merge commit:
+  `bd9d5ff2c211390fea9bfcc2d58f53c8934cce6c`.
+- Dois commits da branch integrados.
+- Dez arquivos alterados no PR.
+- Backend CI: SUCCESS.
+- OSV-Scanner PR Scan: SUCCESS.
+- Code scanning: resultado neutro.
+- Nenhum conflito com a branch base.
+- `main` local sincronizada após o merge.
+
+Evidências locais anteriores:
+- 380 testes aprovados em 58 suítes.
+- 22 regras ArchUnit aprovadas.
+- 79 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+
+As referências anteriores a CI e PR pendentes
+descrevem o estado anterior ao merge.
+
+Limitações remanescentes:
+- `AdminUserService` ainda utiliza `PasswordEncoder`.
+- Parte da orquestração ainda depende de Spring.
+- `ImportRunPort` usa `ImportReport` da ingestão.
+- Contratos entre módulos seguem em revisão,
+  também na AEGIS-015.
+- Três observações estruturais preservadas.
+- Auditoria de imports não prova isolamento total.
+
+ADR 0004: PROPOSTA.
+AEGIS-014: PARCIAL.
+Issue #14: permanece aberta.
+
+A integração não representa aceite arquitetural
+integral da AEGIS-014.
