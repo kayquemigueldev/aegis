@@ -1,8 +1,6 @@
 
 package dev.kayquemiguel.aegis.security.application;
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,13 +28,16 @@ public class SecurityAuditService {
 
     private final SecurityAuditWritePort auditWritePort;
     private final SecurityAuditReadPort auditReadPort;
+    private final SecurityAuditActorPort actorPort;
 
     public SecurityAuditService(
             SecurityAuditWritePort auditWritePort,
-            SecurityAuditReadPort auditReadPort
+            SecurityAuditReadPort auditReadPort,
+            SecurityAuditActorPort actorPort
     ) {
         this.auditWritePort = auditWritePort;
         this.auditReadPort = auditReadPort;
+        this.actorPort = actorPort;
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -52,30 +53,11 @@ public class SecurityAuditService {
             );
         }
 
-        Authentication authentication =
-                SecurityContextHolder.getContext()
-                        .getAuthentication();
-
-        if (authentication == null
-                || !authentication.isAuthenticated()
-                || authentication.getName() == null
-                || authentication.getName().isBlank()
-                || authentication.getAuthorities()
-                .stream()
-                .noneMatch(authority ->
-                        "ROLE_ADMIN".equals(
-                                authority.getAuthority()
-                        )
-                )) {
-            throw new IllegalStateException(
-                    "Authenticated administrator required "
-                            + "for audit recording"
-            );
-        }
+        String actorUsername = actorPort.requireAdminUsername();
 
         auditWritePort.insert(
                 UUID.randomUUID(),
-                authentication.getName(),
+                actorUsername,
                 action,
                 targetUserId,
                 targetUsername,

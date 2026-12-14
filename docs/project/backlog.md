@@ -366,3 +366,27 @@ Data: 2026-12-05.
 O histórico anterior descreve estados anteriores
 à integração. Não encerrar a tarefa sem aceite
 formal das limitações remanescentes.
+
+## Revisão complementar — Audit Actor Boundary — 2026-12-14
+
+| ID | Estado | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — refatoração local validada; PR, CI e aceite pendentes | `docs/architecture/aegis-014-audit-actor-boundary-2026-12-14.md` |
+
+- Commit: `a989579`.
+- Criadas `SecurityAuditActorPort` e
+  `SpringSecurityAuditActorAdapter`.
+- Dependência direta de Spring Security removida
+  de `SecurityAuditService`.
+- 380 testes aprovados em 58 suítes.
+- 22 regras ArchUnit aprovadas.
+- Auditoria de 79 arquivos Java.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+- ADR 0004 continua PROPOSTA.
+- AEGIS-015 permanece relacionada aos
+  contratos entre módulos.
+
+Não declarar CI remoto aprovado antes da
+execução e revisão dos workflows deste PR.
+Não encerrar a issue #14 automaticamente.
