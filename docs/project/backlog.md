@@ -414,3 +414,27 @@ Data: 2026-12-14.
 
 Não encerrar a issue #14 sem revisão e
 decisão explícita de aceite arquitetural.
+
+## Revisão complementar — Admin Password Hash Boundary — 2026-12-14
+
+| ID | Estado | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — validação local concluída; PR, CI e aceite pendentes | `docs/architecture/aegis-014-admin-password-hash-boundary-2026-12-14.md` |
+
+- Commit: `740586a`.
+- Branch: `feature/aegis-014-admin-password-hash-boundary`.
+- Criadas `AdminPasswordHashPort` e
+  `SpringSecurityPasswordHashAdapter`.
+- Dependência direta de Spring Security removida
+  do `AdminUserService`.
+- BCrypt com custo 12 preservado.
+- 384 testes aprovados em 59 suítes.
+- 23 regras ArchUnit aprovadas.
+- Auditoria de 81 arquivos Java.
+- Zero violações das regras configuradas.
+- Três observações estruturais mantidas.
+- ADR 0004 permanece PROPOSTA.
+- AEGIS-015 permanece relacionada.
+
+CI remoto e aceite formal ainda pendentes.
+Não encerrar a issue #14 automaticamente.

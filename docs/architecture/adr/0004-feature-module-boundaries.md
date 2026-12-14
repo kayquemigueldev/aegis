@@ -304,3 +304,41 @@ intermodulares seguem sob revisão.
 Status da ADR: PROPOSTA.
 Status da AEGIS-014: PARCIAL.
 Aceite formal: pendente.
+
+## 13. Evidência local — Admin Password Hash Boundary
+
+Data: 2026-12-14.
+
+Commit `740586a` na branch
+`feature/aegis-014-admin-password-hash-boundary`.
+
+A dependência direta de `AdminUserService` em
+`PasswordEncoder` foi substituída por
+`AdminPasswordHashPort`.
+
+O adaptador `SpringSecurityPasswordHashAdapter`
+permanece responsável pela integração com
+Spring Security.
+
+A configuração BCrypt com custo 12 foi preservada.
+
+Validação local:
+- 384 testes aprovados em 59 suítes.
+- 23 regras ArchUnit aprovadas.
+- 81 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+
+As referências históricas anteriores ao uso
+direto de `PasswordEncoder` descrevem o estado
+anterior a esta refatoração.
+
+Anotações Spring na aplicação e contratos
+intermodulares continuam sob revisão.
+
+Status da ADR: PROPOSTA.
+Status da AEGIS-014: PARCIAL.
+Aceite formal: pendente.
+
+Relatório:
+`docs/architecture/aegis-014-admin-password-hash-boundary-2026-12-14.md`.
