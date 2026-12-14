@@ -2,7 +2,6 @@
 package dev.kayquemiguel.aegis.security.application;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -21,167 +20,175 @@ public class AdminUserService {
     private final AdminUserReadPort readPort;
     private final AdminUserWritePort writePort;
     private final AdminPasswordHashPort encoder;
+    private final AdminTransactionPort transactions;
     private final SecurityAuditService audit;
 
     public AdminUserService(
             AdminPasswordHashPort encoder,
+            AdminTransactionPort transactions,
             SecurityAuditService audit,
             AdminUserReadPort readPort,
             AdminUserWritePort writePort
     ) {
         this.encoder = encoder;
+        this.transactions = transactions;
         this.audit = audit;
         this.readPort = readPort;
         this.writePort = writePort;
     }
 
-    @Transactional(readOnly = true)
     public List<AdminUserView> listUsers() {
-        return readPort.listUsers();
+        return transactions.readOnly(() -> {
+            return readPort.listUsers();
+        });
     }
 
-    @Transactional
     public AdminUserView createAnalyst(
             String username,
             String password,
             Set<String> sensors
     ) {
-        validateIdentifier(username);
-        validatePassword(password);
-        validateSensors(sensors);
+        return transactions.required(() -> {
+            validateIdentifier(username);
+            validatePassword(password);
+            validateSensors(sensors);
 
-        UUID id = UUID.randomUUID();
+            UUID id = UUID.randomUUID();
 
-        writePort.insertAnalyst(id, username, encoder.encode(password));
+            writePort.insertAnalyst(id, username, encoder.encode(password));
 
-        writePort.insertSensors(id, sensors);
+            writePort.insertSensors(id, sensors);
 
-        audit.record(
-                "USER_CREATED",
-                id,
-                username,
-                "role=ANALYST; sensor_count="
-                        + sensors.size()
-        );
+            audit.record(
+                    "USER_CREATED",
+                    id,
+                    username,
+                    "role=ANALYST; sensor_count="
+                            + sensors.size()
+            );
 
-        return new AdminUserView(
-                id,
-                username,
-                "ANALYST",
-                true,
-                sensors.stream().sorted().toList()
-        );
+            return new AdminUserView(
+                    id,
+                    username,
+                    "ANALYST",
+                    true,
+                    sensors.stream().sorted().toList()
+            );
+        });
     }
 
 
-    @Transactional
     public AdminUserView replaceSensors(
             UUID userId,
             Set<String> sensors
     ) {
-        validateSensors(sensors);
+        return transactions.required(() -> {
+            validateSensors(sensors);
 
-        requireAnalyst(userId);
+            requireAnalyst(userId);
 
-        writePort.deleteSensors(userId);
+            writePort.deleteSensors(userId);
 
-        writePort.insertSensors(userId, sensors);
+            writePort.insertSensors(userId, sensors);
 
-        AdminUserView updatedUser = findUser(userId);
+            AdminUserView updatedUser = findUser(userId);
 
-        audit.record(
-                "USER_SENSORS_UPDATED",
-                userId,
-                updatedUser.username(),
-                "sensor_count=" + sensors.size()
-        );
+            audit.record(
+                    "USER_SENSORS_UPDATED",
+                    userId,
+                    updatedUser.username(),
+                    "sensor_count=" + sensors.size()
+            );
 
-        return updatedUser;
+            return updatedUser;
+        });
     }
 
 
 
-    @Transactional
     public AdminUserView setAnalystEnabled(
             UUID userId,
             boolean enabled
     ) {
-        int updated = writePort.setAnalystEnabled(userId, enabled);
+        return transactions.required(() -> {
+            int updated = writePort.setAnalystEnabled(userId, enabled);
 
-        if (updated == 0) {
-            throw new AdminUserException(
-                    AdminUserException.Reason.NOT_FOUND,
-                    "Analyst not found"
+            if (updated == 0) {
+                throw new AdminUserException(
+                        AdminUserException.Reason.NOT_FOUND,
+                        "Analyst not found"
+                );
+            }
+
+            AdminUserView updatedUser = findUser(userId);
+
+            audit.record(
+                    "USER_STATUS_UPDATED",
+                    userId,
+                    updatedUser.username(),
+                    "enabled=" + enabled
             );
-        }
 
-        AdminUserView updatedUser = findUser(userId);
-
-        audit.record(
-                "USER_STATUS_UPDATED",
-                userId,
-                updatedUser.username(),
-                "enabled=" + enabled
-        );
-
-        return updatedUser;
+            return updatedUser;
+        });
     }
 
 
-    @Transactional
     public void changeOwnPassword(
             String username,
             String currentPassword,
             String newPassword
     ) {
-        validatePassword(newPassword);
+        transactions.required(() -> {
+            validatePassword(newPassword);
 
-        String existingHash = readPort
-                .activeAdminPasswordHash(username)
-                .orElseThrow(
-                        () -> new AdminUserException(
-                                AdminUserException.Reason.FORBIDDEN,
-                                "Active administrator required"
-                        )
+            String existingHash = readPort
+                    .activeAdminPasswordHash(username)
+                    .orElseThrow(
+                            () -> new AdminUserException(
+                                    AdminUserException.Reason.FORBIDDEN,
+                                    "Active administrator required"
+                            )
+                    );
+
+            UUID adminId = readPort.findAdminIdByUsername(username);
+
+            audit.record(
+                    "ADMIN_PASSWORD_CHANGED",
+                    adminId,
+                    username,
+                    "self-service password change"
+            );
+
+            if (!encoder.matches(
+                    currentPassword,
+                    existingHash
+            )) {
+                throw new AdminUserException(
+                        AdminUserException.Reason.INVALID_REQUEST,
+                        "Current password is incorrect"
                 );
+            }
 
-        UUID adminId = readPort.findAdminIdByUsername(username);
+            if (encoder.matches(
+                    newPassword,
+                    existingHash
+            )) {
+                throw new AdminUserException(
+                        AdminUserException.Reason.INVALID_REQUEST,
+                        "New password must be different"
+                );
+            }
 
-        audit.record(
-                "ADMIN_PASSWORD_CHANGED",
-                adminId,
-                username,
-                "self-service password change"
-        );
+            int updated = writePort.updateAdminPassword(username, existingHash, encoder.encode(newPassword));
 
-        if (!encoder.matches(
-                currentPassword,
-                existingHash
-        )) {
-            throw new AdminUserException(
-                    AdminUserException.Reason.INVALID_REQUEST,
-                    "Current password is incorrect"
-            );
-        }
-
-        if (encoder.matches(
-                newPassword,
-                existingHash
-        )) {
-            throw new AdminUserException(
-                    AdminUserException.Reason.INVALID_REQUEST,
-                    "New password must be different"
-            );
-        }
-
-        int updated = writePort.updateAdminPassword(username, existingHash, encoder.encode(newPassword));
-
-        if (updated != 1) {
-            throw new AdminUserException(
-                    AdminUserException.Reason.CONFLICT,
-                    "Password changed concurrently"
-            );
-        }
+            if (updated != 1) {
+                throw new AdminUserException(
+                        AdminUserException.Reason.CONFLICT,
+                        "Password changed concurrently"
+                );
+            }
+        });
     }
 
     private AdminUserView findUser(UUID userId) {
