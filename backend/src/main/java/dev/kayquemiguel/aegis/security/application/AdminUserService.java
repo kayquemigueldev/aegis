@@ -1,7 +1,6 @@
 
 package dev.kayquemiguel.aegis.security.application;
 
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,11 +20,11 @@ public class AdminUserService {
 
     private final AdminUserReadPort readPort;
     private final AdminUserWritePort writePort;
-    private final PasswordEncoder encoder;
+    private final AdminPasswordHashPort encoder;
     private final SecurityAuditService audit;
 
     public AdminUserService(
-            PasswordEncoder encoder,
+            AdminPasswordHashPort encoder,
             SecurityAuditService audit,
             AdminUserReadPort readPort,
             AdminUserWritePort writePort

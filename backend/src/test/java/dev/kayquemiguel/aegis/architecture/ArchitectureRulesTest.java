@@ -249,6 +249,19 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void adminUserServiceMustNotDependOnSpringSecurity() {
+        noClasses()
+                .that()
+                .haveSimpleName("AdminUserService")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage(
+                        "org.springframework.security.."
+                )
+                .check(classes);
+    }
+
+    @Test
     void securityAuditServiceMustNotDependOnSpringSecurity() {
         noClasses()
                 .that()
