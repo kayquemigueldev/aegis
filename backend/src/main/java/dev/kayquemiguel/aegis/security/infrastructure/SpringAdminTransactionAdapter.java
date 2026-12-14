@@ -14,6 +14,7 @@ public final class SpringAdminTransactionAdapter
 
     private final TransactionTemplate required;
     private final TransactionTemplate readOnly;
+    private final TransactionTemplate mandatory;
 
     public SpringAdminTransactionAdapter(
             PlatformTransactionManager manager
@@ -28,6 +29,11 @@ public final class SpringAdminTransactionAdapter
                 TransactionDefinition.PROPAGATION_REQUIRED
         );
         readOnly.setReadOnly(true);
+
+        mandatory = new TransactionTemplate(manager);
+        mandatory.setPropagationBehavior(
+                TransactionDefinition.PROPAGATION_MANDATORY
+        );
     }
 
     @Override
@@ -40,6 +46,13 @@ public final class SpringAdminTransactionAdapter
     @Override
     public void required(Runnable operation) {
         required.executeWithoutResult(
+                status -> operation.run()
+        );
+    }
+
+    @Override
+    public void mandatory(Runnable operation) {
+        mandatory.executeWithoutResult(
                 status -> operation.run()
         );
     }

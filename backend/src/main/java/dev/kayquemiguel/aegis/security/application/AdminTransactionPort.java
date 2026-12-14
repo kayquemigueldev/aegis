@@ -14,4 +14,6 @@ public interface AdminTransactionPort {
     void required(Runnable operation);
 
     <T> T readOnly(Supplier<T> operation);
+
+    void mandatory(Runnable operation);
 }

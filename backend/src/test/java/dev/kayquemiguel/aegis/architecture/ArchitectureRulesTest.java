@@ -286,6 +286,19 @@ class ArchitectureRulesTest {
     }
 
     @Test
+    void securityAuditServiceMustNotDependOnSpringTransactions() {
+        noClasses()
+                .that()
+                .haveSimpleName("SecurityAuditService")
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage(
+                        "org.springframework.transaction.."
+                )
+                .check(classes);
+    }
+
+    @Test
     void securityAuditServiceMustNotDependOnSpringSecurity() {
         noClasses()
                 .that()
