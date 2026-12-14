@@ -390,3 +390,27 @@ formal das limitações remanescentes.
 Não declarar CI remoto aprovado antes da
 execução e revisão dos workflows deste PR.
 Não encerrar a issue #14 automaticamente.
+
+## Integração PR #51 — AEGIS-014
+
+Data: 2026-12-14.
+
+| ID | Estado | Evidência |
+|---|---|---|
+| AEGIS-014 | PARCIAL — PR #51 integrado; aceite formal pendente | `docs/architecture/aegis-014-audit-actor-boundary-2026-12-14.md` |
+
+- PR: https://github.com/kayquemigueldev/aegis/pull/51
+- Merge commit: `bd9d5ff`.
+- Dois commits integrados à `main`.
+- Backend CI: SUCCESS.
+- OSV-Scanner PR Scan: SUCCESS.
+- 380 testes locais aprovados.
+- 22 regras ArchUnit aprovadas.
+- 79 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+- ADR 0004 permanece PROPOSTA.
+- AEGIS-015 permanece relacionada.
+
+Não encerrar a issue #14 sem revisão e
+decisão explícita de aceite arquitetural.
