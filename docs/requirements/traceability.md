@@ -192,3 +192,33 @@ Data: 2026-12-14.
 
 AEGIS-014: PARCIAL.
 Aceite arquitetural integral: pendente.
+
+## Revisão complementar — Admin Password Hash Boundary
+
+Data: 2026-12-14.
+
+| Requisitos | Roadmap | Evidência |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | `docs/architecture/aegis-014-admin-password-hash-boundary-2026-12-14.md` |
+
+Componentes revisados:
+- `AdminPasswordHashPort`.
+- `SpringSecurityPasswordHashAdapter`.
+- `AdminUserService`.
+- `SpringSecurityPasswordHashAdapterTest`.
+- `ArchitectureRulesTest`.
+
+Evidência local:
+- Commit `740586a`.
+- 384 testes em 59 suítes.
+- 23 regras ArchUnit aprovadas.
+- 81 arquivos Java auditados.
+- Zero violações configuradas.
+- Três observações estruturais preservadas.
+
+BCrypt com custo 12 preservado.
+
+ADR 0004: PROPOSTA.
+AEGIS-014: PARCIAL.
+AEGIS-015: revisão de contratos relacionada.
+CI remoto e aceite formal: pendentes.
