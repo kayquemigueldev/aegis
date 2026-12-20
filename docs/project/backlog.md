@@ -462,3 +462,30 @@ Não encerrar a issue #14 automaticamente.
 
 PR, CI remoto e aceite formal pendentes.
 Não encerrar automaticamente a issue #14.
+
+## Revisao complementar — Security Audit Transaction Boundary — 2026-12-19
+
+| ID | Estado | Evidencia |
+|---|---|---|
+| AEGIS-014 | PARCIAL — validacao local aprovada | `docs/architecture/aegis-014-audit-transaction-boundary-2026-12-19.md` |
+
+Branch: `feature/aegis-014-audit-transaction-boundary`.
+Commit: `3998bb8`.
+
+- 397 testes aprovados em 61 suites.
+- 26 regras ArchUnit aprovadas.
+- Tres testes de integracao transacional aprovados.
+- Sete testes unitarios do adaptador aprovados.
+- Zero falhas, erros ou testes ignorados.
+- 83 arquivos Java auditados.
+- Zero violacoes das regras de importacao.
+- Tres observacoes estruturais preservadas.
+- Zero declaracoes de pacote ausentes.
+- Baseline arquitetural atualizado.
+
+ADR 0004: PROPOSTA.
+AEGIS-014: PARCIAL.
+AEGIS-015: revisao de contratos relacionada.
+PR, CI remoto e aceite formal: pendentes.
+
+Nao encerrar automaticamente a issue #14.

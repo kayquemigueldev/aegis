@@ -254,3 +254,37 @@ ADR 0004: PROPOSTA.
 AEGIS-014: PARCIAL.
 AEGIS-015: revisão de contratos relacionada.
 CI remoto e aceite formal: pendentes.
+
+## Revisao complementar — Security Audit Transaction Boundary
+
+Data: 2026-12-19.
+
+| Requisitos | Roadmap | Evidencia |
+|---|---|---|
+| RNF-009, RNF-011 | AEGIS-014 | `docs/architecture/aegis-014-audit-transaction-boundary-2026-12-19.md` |
+
+Componentes revisados:
+- AdminTransactionPort.
+- SecurityAuditService.
+- SpringAdminTransactionAdapter.
+- AdminTransactionMandatoryIntegrationTest.
+- SpringAdminTransactionAdapterTest.
+- ArchitectureRulesTest.
+
+Commit: `3998bb8`.
+
+- 397 testes aprovados em 61 suites.
+- 26 regras ArchUnit aprovadas.
+- Tres testes de integracao transacional aprovados.
+- Sete testes unitarios do adaptador aprovados.
+- Zero falhas, erros ou testes ignorados.
+- 83 arquivos Java auditados.
+- Zero violacoes das regras de importacao.
+- Tres observacoes estruturais preservadas.
+- Zero declaracoes de pacote ausentes.
+- Baseline arquitetural atualizado.
+
+ADR 0004: PROPOSTA.
+AEGIS-014: PARCIAL.
+AEGIS-015: revisao de contratos relacionada.
+PR, CI remoto e aceite formal: pendentes.

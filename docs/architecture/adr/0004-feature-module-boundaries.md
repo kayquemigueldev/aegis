@@ -381,3 +381,31 @@ CI remoto e aceite formal: pendentes.
 
 Relatório:
 `docs/architecture/aegis-014-admin-transaction-boundary-2026-12-14.md`.
+
+## 15. Evidencia local — Security Audit Transaction Boundary
+
+Data: 2026-12-19.
+
+Commit `3998bb8` na branch `feature/aegis-014-audit-transaction-boundary`.
+
+SecurityAuditService passa a utilizar AdminTransactionPort.
+A escrita utiliza MANDATORY e a consulta utiliza readOnly.
+A implementacao transacional permanece na infraestrutura.
+
+- 397 testes aprovados em 61 suites.
+- 26 regras ArchUnit aprovadas.
+- Tres testes de integracao transacional aprovados.
+- Sete testes unitarios do adaptador aprovados.
+- Zero falhas, erros ou testes ignorados.
+- 83 arquivos Java auditados.
+- Zero violacoes das regras de importacao.
+- Tres observacoes estruturais preservadas.
+- Zero declaracoes de pacote ausentes.
+- Baseline arquitetural atualizado.
+
+ADR 0004: PROPOSTA.
+AEGIS-014: PARCIAL.
+AEGIS-015: revisao de contratos relacionada.
+PR, CI remoto e aceite formal: pendentes.
+
+Relatorio: `docs/architecture/aegis-014-audit-transaction-boundary-2026-12-19.md`.
